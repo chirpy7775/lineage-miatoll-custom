@@ -50,6 +50,15 @@ Patched repositories: LineageOS (`frameworks/base`, `frameworks/av`, `packages/a
 `device/xiaomi/sm6250-common`), swiitchOFF (`kernel/xiaomi/sm6250`, `device/xiaomi/miuicamera-miatoll`),
 PLugo-AI (`vendor/xiaomi/miuicamera-miatoll`).
 
+## Switches in the common code
+
+The changes to the LineageOS repositories are off by default and are turned on by the device's
+frameworks overlay (`device/xiaomi/sm6250-common/overlay/SM6250Frameworks/res/values/config.xml`):
+`config_duressPasswordSupported`, `config_strongCredentialScrypt`, `config_wifiTetherExtraSettings`,
+`config_usbPortSecuritySupported`, `config_networkAccessRestrictedByDefault`,
+`config_settingsWritesIgnoredPackages`. Without them a device built from the same tree behaves like
+official LineageOS, so other device projects can share the tree.
+
 ## Proprietary files
 
 Not included. `vendor/xiaomi/miatoll` and `vendor/xiaomi/sm6250-common` are extracted from the

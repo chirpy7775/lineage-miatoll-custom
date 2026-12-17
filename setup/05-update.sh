@@ -195,7 +195,9 @@ case "${1:-}" in
       git -C "$T/$p" checkout -q --detach "$(base_of "$p")"
     done
     mapfile -t ALL < <(cd "$T" && repo list -p)
-    LIST=(); for p in "${ALL[@]}"; do [[ " ${OURS[*]} " == *" $p "* ]] || LIST+=("$p"); done
+    # repositories of other projects sharing this tree (their own local manifests) are not synced
+    mapfile -t OTHER < <(python3 "$S/local-manifest-paths.py" "$T/.repo/local_manifests" --except "$S/local_manifests")
+    LIST=(); for p in "${ALL[@]}"; do [[ " ${OURS[*]} ${OTHER[*]} " == *" $p "* ]] || LIST+=("$p"); done
     repo_sync_retry "$HOME/update-sync.log" -c -j8 --no-tags --no-clone-bundle --optimized-fetch --force-sync "${LIST[@]}"
     say "Applying patches"
     printf '%s\n' "${PATCHED[@]}" > "$STATE"

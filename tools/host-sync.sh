@@ -46,7 +46,9 @@ case "${1:-}" in
     rsync -a --delete "$HERE/setup" "$HOST:$REMOTE_DIR/"
     $SSH_CMD "$HOST" "bash $REMOTE_DIR/setup/export-patches.sh"
     rsync -a --delete "$HOST:$REMOTE_DIR/patches/" "$HERE/patches/"
-    rsync -a "$HOST:$REMOTE_DIR/setup/manifest-snapshot.xml" "$HERE/setup/"
+    if [ -f "$HERE/setup/manifest-snapshot.xml" ]; then
+      rsync -a "$HOST:$REMOTE_DIR/setup/manifest-snapshot.xml" "$HERE/setup/"
+    fi
     clean_patches
     git -C "$HERE" status --short | head -40
     echo "Review and commit: git -C $HERE add -A && git -C $HERE commit"

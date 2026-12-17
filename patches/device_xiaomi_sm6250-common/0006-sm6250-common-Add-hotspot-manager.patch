@@ -1,7 +1,7 @@
 From 8d35d15c0d6ef3bab69ce511877ea8f703b19653 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 05:20:24 +0300
-Subject: [PATCH 06/16] sm6250-common: Add hotspot manager
+Subject: [PATCH 06/17] sm6250-common: Add hotspot manager
 
 Network & internet > Hotspot manager, for the Wi-Fi hotspot only:
 - connected devices with name, IP, MAC and connection time

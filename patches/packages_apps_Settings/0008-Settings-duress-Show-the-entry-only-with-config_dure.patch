@@ -1,0 +1,26 @@
+From 78144f1e31fe8796133ed640909af80998a5a883 Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Thu, 17 Dec 2026 22:30:55 +0300
+Subject: [PATCH 8/9] Settings: duress: Show the entry only with
+ config_duressPasswordSupported
+
+Change-Id: I164dfe5aced97c27be69e40d7736862af6e8c0f4
+---
+ .../safetycenter/ui/DuressPasswordPrefController.java         | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/src/com/android/settings/safetycenter/ui/DuressPasswordPrefController.java b/src/com/android/settings/safetycenter/ui/DuressPasswordPrefController.java
+index 1097e9dba6e..c9a18603bca 100644
+--- a/src/com/android/settings/safetycenter/ui/DuressPasswordPrefController.java
++++ b/src/com/android/settings/safetycenter/ui/DuressPasswordPrefController.java
+@@ -18,6 +18,10 @@ public class DuressPasswordPrefController extends BasePreferenceController {
+ 
+     @Override
+     public int getAvailabilityStatus() {
++        if (!mContext.getResources().getBoolean(
++                com.android.internal.R.bool.config_duressPasswordSupported)) {
++            return UNSUPPORTED_ON_DEVICE;
++        }
+         // Device-wide setting: only the owner (system user) can manage it.
+         UserManager um = mContext.getSystemService(UserManager.class);
+         return um != null && um.isSystemUser() ? AVAILABLE : DISABLED_FOR_USER;

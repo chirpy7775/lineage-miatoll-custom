@@ -27,20 +27,21 @@ PY
 )
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
-export_repo() {   # path base url branch
-  local p=$1 base=$2 url=$3 br=$4 d=$TMP/${1//\//_}
+export_repo() {   # path base url branch [ref]
+  local p=$1 base=$2 url=$3 br=$4 ref=${5:-HEAD} d=$TMP/${1//\//_}
   [ -z "$(git -C "$T/$p" status --porcelain --untracked-files=no)" ] || { echo "UNCOMMITTED changes in $p"; exit 1; }
   git -C "$T/$p" cat-file -e "$base^{commit}" 2>/dev/null || { echo "$p: base $base is missing"; exit 1; }
   mkdir -p "$d"
-  git -C "$T/$p" format-patch -q --no-signature -o "$d" "$base..HEAD"
+  git -C "$T/$p" format-patch -q --no-signature -o "$d" "$base..$ref"
   printf 'path: %s\nupstream: %s\nbranch: %s\nbase: %s\n' "$p" "$url" "$br" "$base" > "$d/BASE.txt"
   printf '  %-34s %3s patches on %s\n' "$p" "$(find "$d" -name '*.patch' | wc -l)" "${base:0:12}"
 }
 
+# Our commits live on branch $REV
 for p in "${PATCHED[@]}"; do
-  base=$(git -C "$T/$p" merge-base HEAD m/$REV)
+  base=$(git -C "$T/$p" merge-base "refs/heads/$REV" m/$REV)
   url=$(git -C "$T/$p" config --get "remote.$(git -C "$T/$p" remote | head -1).url")
-  export_repo "$p" "$base" "$url" "$REV"
+  export_repo "$p" "$base" "$url" "$REV" "refs/heads/$REV"
 done
 for f in "${FORKS[@]}"; do
   IFS='|' read -r p base br url <<<"$f"

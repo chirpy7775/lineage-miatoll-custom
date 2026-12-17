@@ -1,0 +1,24 @@
+From 275c332f8d3a2e7bf7b581c686d2ab49d68efc7c Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Thu, 17 Dec 2026 22:30:19 +0300
+Subject: [PATCH 15/15] core: Add config_wifiTetherExtraSettings
+
+Change-Id: Ib44835f140e46523bb287cf69836f56d7fff5f61
+---
+ core/res/res/values/config.xml | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/core/res/res/values/config.xml b/core/res/res/values/config.xml
+index 25790a86355d..9143a38361a8 100644
+--- a/core/res/res/values/config.xml
++++ b/core/res/res/values/config.xml
+@@ -8101,4 +8101,9 @@
+          attempt) instead of N=2^9, r=8, p=2. Enabled by device overlays. -->
+     <bool name="config_strongCredentialScrypt">false</bool>
+     <java-symbol type="bool" name="config_strongCredentialScrypt" />
++
++    <!-- Extra Wi-Fi hotspot settings in Settings: hidden network, channel, auto-off timeout,
++         connected devices. Enabled by device overlays. -->
++    <bool name="config_wifiTetherExtraSettings">false</bool>
++    <java-symbol type="bool" name="config_wifiTetherExtraSettings" />
+ </resources>

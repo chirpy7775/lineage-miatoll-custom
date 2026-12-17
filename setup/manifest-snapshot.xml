@@ -2,7 +2,6 @@
 <manifest>
   <remote name="aosp" fetch="https://android.googlesource.com" review="android-review.googlesource.com" revision="refs/tags/android-17.0.0_r1" />
   <remote name="github" fetch=".." review="review.lineageos.org" />
-  <remote name="private" fetch="ssh://git@github.com" />
   <default remote="github" revision="refs/heads/lineage-24.0" sync-j="4" sync-c="true" />
   
   <project name="LineageOS/android" path="android" revision="8f999e214b9134cad51f34ff78ac62cb9c1db8a1" dest-branch="refs/heads/lineage-24.0" />

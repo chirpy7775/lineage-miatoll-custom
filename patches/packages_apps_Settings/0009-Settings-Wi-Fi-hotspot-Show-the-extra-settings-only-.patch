@@ -1,0 +1,194 @@
+From a6f1171be5d4ba4e59faf1644ba1c738d1d42c4b Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Thu, 17 Dec 2026 22:30:56 +0300
+Subject: [PATCH 9/9] Settings: Wi-Fi hotspot: Show the extra settings only
+ with config_wifiTetherExtraSettings
+
+Change-Id: Ie073854b42372ea6174a8a146d4b7efb5ea1484a
+---
+ res/xml/wifi_tether_settings.xml               |  5 +++++
+ .../WifiTetherAutoOffPreferenceController.java | 10 ++++++++--
+ .../WifiTetherChannelPreferenceController.java | 13 +++++++++++--
+ ...erConnectedDevicesPreferenceController.java |  3 +++
+ .../wifi/tether/WifiTetherExtraSettings.java   | 17 +++++++++++++++++
+ ...fiTetherHiddenSsidPreferenceController.java |  5 +++++
+ .../wifi/tether/WifiTetherSettings.java        | 18 +++++++++++++++---
+ 7 files changed, 64 insertions(+), 7 deletions(-)
+ create mode 100644 src/com/android/settings/wifi/tether/WifiTetherExtraSettings.java
+
+diff --git a/res/xml/wifi_tether_settings.xml b/res/xml/wifi_tether_settings.xml
+index 5d3c5854957..534d9b01307 100644
+--- a/res/xml/wifi_tether_settings.xml
++++ b/res/xml/wifi_tether_settings.xml
+@@ -50,6 +50,11 @@
+         android:persistent="false"
+         android:title="@string/wifi_hotspot_password_title"/>
+ 
++    <SwitchPreferenceCompat
++        android:key="wifi_tether_auto_turn_off"
++        android:title="@string/wifi_hotspot_auto_off_title"
++        android:summary="@string/wifi_hotspot_auto_off_summary"/>
++
+     <ListPreference
+         android:key="wifi_tether_auto_off_timeout"
+         android:title="@string/wifi_hotspot_auto_off_title"
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherAutoOffPreferenceController.java b/src/com/android/settings/wifi/tether/WifiTetherAutoOffPreferenceController.java
+index 3b92e0f0281..13260aae33c 100644
+--- a/src/com/android/settings/wifi/tether/WifiTetherAutoOffPreferenceController.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherAutoOffPreferenceController.java
+@@ -48,7 +48,11 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
+ 
+     @Override
+     public int getAvailabilityStatus() {
+-        return AVAILABLE;
++        // The stock switch, or the timeout list when the extra hotspot settings are enabled
++        boolean timeoutList = WifiTetherSettings.KEY_WIFI_TETHER_AUTO_OFF_TIMEOUT.equals(
++                getPreferenceKey());
++        return timeoutList == WifiTetherExtraSettings.isEnabled(mContext)
++                ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
+     }
+ 
+     @Override
+@@ -122,6 +126,8 @@ public class WifiTetherAutoOffPreferenceController extends BasePreferenceControl
+     }
+ 
+     public boolean isEnabled() {
+-        return mSettingsOn;
++        // Two instances exist (switch and timeout list) and only one is shown: read the
++        // applied config rather than the state of whichever instance this is.
++        return mWifiManager.getSoftApConfiguration().isAutoShutdownEnabled();
+     }
+ }
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherChannelPreferenceController.java b/src/com/android/settings/wifi/tether/WifiTetherChannelPreferenceController.java
+index f689ed828e2..0ca46300b50 100755
+--- a/src/com/android/settings/wifi/tether/WifiTetherChannelPreferenceController.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherChannelPreferenceController.java
+@@ -76,12 +76,21 @@ public class WifiTetherChannelPreferenceController extends WifiTetherBasePrefere
+ 
+     @Override
+     public void onStart() {
+-        mWifiManager.registerSoftApCallback(mContext.getMainExecutor(), mCallback);
++        if (isAvailable()) {
++            mWifiManager.registerSoftApCallback(mContext.getMainExecutor(), mCallback);
++        }
+     }
+ 
+     @Override
+     public void onStop() {
+-        mWifiManager.unregisterSoftApCallback(mCallback);
++        if (isAvailable()) {
++            mWifiManager.unregisterSoftApCallback(mCallback);
++        }
++    }
++
++    @Override
++    public boolean isAvailable() {
++        return super.isAvailable() && WifiTetherExtraSettings.isEnabled(mContext);
+     }
+ 
+     private String bandName(int band) {
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherConnectedDevicesPreferenceController.java b/src/com/android/settings/wifi/tether/WifiTetherConnectedDevicesPreferenceController.java
+index d576a0c47b9..11ab93bbbc8 100755
+--- a/src/com/android/settings/wifi/tether/WifiTetherConnectedDevicesPreferenceController.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherConnectedDevicesPreferenceController.java
+@@ -64,6 +64,9 @@ public class WifiTetherConnectedDevicesPreferenceController extends BasePreferen
+ 
+     @Override
+     public int getAvailabilityStatus() {
++        if (!WifiTetherExtraSettings.isEnabled(mContext)) {
++            return UNSUPPORTED_ON_DEVICE;
++        }
+         return mContext.getPackageManager().resolveActivity(managerIntent(), 0) != null
+                 ? AVAILABLE : UNSUPPORTED_ON_DEVICE;
+     }
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherExtraSettings.java b/src/com/android/settings/wifi/tether/WifiTetherExtraSettings.java
+new file mode 100644
+index 00000000000..f52d92dde92
+--- /dev/null
++++ b/src/com/android/settings/wifi/tether/WifiTetherExtraSettings.java
+@@ -0,0 +1,17 @@
++/*
++ * SPDX-License-Identifier: Apache-2.0
++ */
++
++package com.android.settings.wifi.tether;
++
++import android.content.Context;
++
++/** The extra hotspot settings (hidden network, channel, auto-off timeout, connected devices). */
++final class WifiTetherExtraSettings {
++    private WifiTetherExtraSettings() {}
++
++    static boolean isEnabled(Context context) {
++        return context.getResources().getBoolean(
++                com.android.internal.R.bool.config_wifiTetherExtraSettings);
++    }
++}
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherHiddenSsidPreferenceController.java b/src/com/android/settings/wifi/tether/WifiTetherHiddenSsidPreferenceController.java
+index 028fd9aa697..1bb63dd6c5a 100755
+--- a/src/com/android/settings/wifi/tether/WifiTetherHiddenSsidPreferenceController.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherHiddenSsidPreferenceController.java
+@@ -26,6 +26,11 @@ public class WifiTetherHiddenSsidPreferenceController extends WifiTetherBasePref
+         return PREF_KEY;
+     }
+ 
++    @Override
++    public boolean isAvailable() {
++        return super.isAvailable() && WifiTetherExtraSettings.isEnabled(mContext);
++    }
++
+     @Override
+     public void updateDisplay() {
+         if (mPreference == null) {
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherSettings.java b/src/com/android/settings/wifi/tether/WifiTetherSettings.java
+index e4ba4f10707..eab7f11e858 100644
+--- a/src/com/android/settings/wifi/tether/WifiTetherSettings.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherSettings.java
+@@ -69,7 +69,8 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
+     @VisibleForTesting
+     static final String KEY_WIFI_TETHER_NETWORK_PASSWORD = "wifi_tether_network_password";
+     @VisibleForTesting
+-    static final String KEY_WIFI_TETHER_AUTO_OFF = "wifi_tether_auto_off_timeout";
++    static final String KEY_WIFI_TETHER_AUTO_OFF = "wifi_tether_auto_turn_off";
++    static final String KEY_WIFI_TETHER_AUTO_OFF_TIMEOUT = "wifi_tether_auto_off_timeout";
+     @VisibleForTesting
+     static final String KEY_WIFI_TETHER_MAXIMIZE_COMPATIBILITY =
+             WifiTetherMaximizeCompatibilityPreferenceController.PREF_KEY;
+@@ -300,6 +301,8 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
+         controllers.add(new WifiTetherPasswordPreferenceController(context, listener));
+         controllers.add(
+                 new WifiTetherAutoOffPreferenceController(context, KEY_WIFI_TETHER_AUTO_OFF));
++        controllers.add(new WifiTetherAutoOffPreferenceController(
++                context, KEY_WIFI_TETHER_AUTO_OFF_TIMEOUT));
+         controllers.add(new WifiTetherMaximizeCompatibilityPreferenceController(context, listener));
+         controllers.add(new WifiTetherHiddenSsidPreferenceController(context, listener));
+         controllers.add(new WifiTetherChannelPreferenceController(context, listener));
+@@ -353,10 +356,11 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
+         if (!mWifiTetherViewModel.isSpeedFeatureAvailable()) {
+             mMaxCompatibilityPrefController.setupMaximizeCompatibility(configBuilder);
+         }
+-        if (mHiddenSsidPreferenceController != null) {
++        if (mHiddenSsidPreferenceController != null
++                && mHiddenSsidPreferenceController.isAvailable()) {
+             configBuilder.setHiddenSsid(mHiddenSsidPreferenceController.isHidden());
+         }
+-        if (mChannelPreferenceController != null) {
++        if (mChannelPreferenceController != null && mChannelPreferenceController.isAvailable()) {
+             mChannelPreferenceController.applyTo(configBuilder);
+         }
+         return configBuilder.build();
+@@ -423,6 +427,14 @@ public class WifiTetherSettings extends RestrictedDashboardFragment
+                 }
+             }
+ 
++            if (WifiTetherExtraSettings.isEnabled(context)) {
++                keys.add(KEY_WIFI_TETHER_AUTO_OFF);
++            } else {
++                keys.add(KEY_WIFI_TETHER_AUTO_OFF_TIMEOUT);
++                keys.add(WifiTetherHiddenSsidPreferenceController.PREF_KEY);
++                keys.add(WifiTetherChannelPreferenceController.PREF_KEY);
++            }
++
+             // Remove duplicate
+             keys.add(KEY_WIFI_TETHER_SCREEN);
+             return keys;
