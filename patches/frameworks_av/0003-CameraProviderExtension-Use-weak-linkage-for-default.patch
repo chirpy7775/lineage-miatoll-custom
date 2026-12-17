@@ -1,4 +1,4 @@
-From 4df2810c2b8e69a132541a4239d7cbcb20058743 Mon Sep 17 00:00:00 2001
+From 5207187b16162f10eef38488aaff60927ccb9968 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Tue, 8 Oct 2024 11:13:21 +0100
 Subject: [PATCH 3/9] CameraProviderExtension: Use weak linkage for default

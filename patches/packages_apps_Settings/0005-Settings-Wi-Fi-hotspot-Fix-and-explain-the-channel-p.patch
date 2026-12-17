@@ -1,4 +1,4 @@
-From 9fe9b9de57001cf2f19bccd02e651ba663ccd8e6 Mon Sep 17 00:00:00 2001
+From e194c8ab57a02bce254705c396c2e45ce4d0e142 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 14:34:25 +0300
 Subject: [PATCH 5/7] Settings: Wi-Fi hotspot: Fix and explain the channel

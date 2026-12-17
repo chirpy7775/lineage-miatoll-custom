@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Applies patches/ to the synced tree (after repo sync).
-# Run INSIDE WSL: bash 03-apply-patches.sh [~/android/lineage]
+# Usage: bash 03-apply-patches.sh [~/android/lineage]
 set -euo pipefail
 T=${1:-$HOME/android/lineage}
 P=$(cd "$(dirname "$0")/../patches" && pwd)

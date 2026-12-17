@@ -1,4 +1,4 @@
-From 75e24ca7d54d2899b262a2cfc7f3194cac537325 Mon Sep 17 00:00:00 2001
+From 82600e1eebc720cfda1a9f050ae7a90903644910 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Sat, 7 Dec 2024 14:20:58 +0000
 Subject: [PATCH 2/9] CameraProviderExtension: Inject strength in

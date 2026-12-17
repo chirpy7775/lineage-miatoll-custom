@@ -1,4 +1,4 @@
-From 118ef34dafb444e70b389e0f0a07920cdbf44d66 Mon Sep 17 00:00:00 2001
+From 473b8c5a5e999cfc558e5654a5f444caf9764c8d Mon Sep 17 00:00:00 2001
 From: Pranav Vashi <neobuddy89@gmail.com>
 Date: Tue, 2 Jul 2024 00:19:27 +0530
 Subject: [PATCH 08/12] Camera: Prevent crash when unable to find tag

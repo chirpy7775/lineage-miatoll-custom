@@ -1,4 +1,4 @@
-From 91ea6406ff47a0a9b94737db33e9e6797f3eacae Mon Sep 17 00:00:00 2001
+From 8ada6384c2fb0ab2ffa2636659f325da7b019929 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 12:38:14 +0300
 Subject: [PATCH 3/7] Settings: Wi-Fi hotspot: Add hidden network, channel and

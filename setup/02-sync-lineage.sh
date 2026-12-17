@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Download the LineageOS 24.0 sources. Run INSIDE WSL.
+# Download the LineageOS 24.0 sources.
 # Safe to interrupt and rerun: repo sync resumes.
 set -uo pipefail
 export PATH="$HOME/bin:$PATH"

@@ -1,4 +1,4 @@
-From a8405031f958adc55dc45a03f7f30b640e0c6fff Mon Sep 17 00:00:00 2001
+From 42a7c18e452cbc23ce3f61b96f5b59b609bdea8b Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 18:31:12 +0300
 Subject: [PATCH] TrustInterfaceService: Hide USB restrictor with USB-C port
@@ -13,10 +13,10 @@ Change-Id: Id27a1eb4c1966f62f5cc3614cec5f21f234e4284
  1 file changed, 5 insertions(+)
 
 diff --git a/lineage/lib/main/java/org/lineageos/platform/internal/TrustInterfaceService.java b/lineage/lib/main/java/org/lineageos/platform/internal/TrustInterfaceService.java
-index 97d684ac..c2dc12cd 100644
+index 883c44e0..642725f8 100644
 --- a/lineage/lib/main/java/org/lineageos/platform/internal/TrustInterfaceService.java
 +++ b/lineage/lib/main/java/org/lineageos/platform/internal/TrustInterfaceService.java
-@@ -146,6 +146,11 @@ public class TrustInterfaceService extends LineageSystemService {
+@@ -134,6 +134,11 @@ public class TrustInterfaceService extends LineageSystemService {
      }
  
      private boolean hasUsbRestrictorInternal() {

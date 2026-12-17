@@ -1,4 +1,4 @@
-From 7231e5cdba06276296977d7852ef934566576046 Mon Sep 17 00:00:00 2001
+From c87693fdb778b8d0cf8304f7c8e7ce97d47be56d Mon Sep 17 00:00:00 2001
 From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
 Date: Sat, 5 Dec 2026 17:09:33 +0300
 Subject: [PATCH 02/12] add setting for USB port security state

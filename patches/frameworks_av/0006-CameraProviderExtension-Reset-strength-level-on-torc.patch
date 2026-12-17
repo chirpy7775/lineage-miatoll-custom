@@ -1,4 +1,4 @@
-From 6a7f937130d180322e8ef5651063db409033dbb2 Mon Sep 17 00:00:00 2001
+From 78f7a704810c50a9b301f266e41aa9e0290b60a2 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Sat, 7 Dec 2024 14:16:32 +0000
 Subject: [PATCH 6/9] CameraProviderExtension: Reset strength level on torch

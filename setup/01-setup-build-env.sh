@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run INSIDE WSL (Ubuntu 24.04) once. Installs everything needed to build LineageOS.
+# Run once on the build host (Ubuntu 24.04 / Linux Mint 22). Installs everything needed to build LineageOS.
 set -euo pipefail
 
 sudo apt-get update
@@ -8,7 +8,7 @@ sudo apt-get install -y \
   gnupg gperf imagemagick protobuf-compiler python3-protobuf python-is-python3 \
   lib32readline-dev lib32z1-dev libdw-dev libelf-dev libsdl1.2-dev libssl-dev \
   libxml2 libxml2-utils lz4 lzop pngcrush rsync schedtool squashfs-tools \
-  xsltproc zip unzip zlib1g-dev libncurses-dev
+  xsltproc zip unzip zlib1g-dev libncurses-dev android-sdk-platform-tools-common
 
 # repo
 mkdir -p ~/bin

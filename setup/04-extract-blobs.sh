@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Creates vendor/xiaomi/{miatoll,sm6250-common} (proprietary blobs) from the official crDroid build.
 # Run AFTER 03-apply-patches.sh: the device tree patches contain the required blob fixups.
-# Run INSIDE WSL: bash 04-extract-blobs.sh <path to zip> [~/android/lineage]
+# Usage: bash 04-extract-blobs.sh <path to zip> [~/android/lineage]
 set -euo pipefail
 ZIP=${1:?usage: 04-extract-blobs.sh /path/to/crDroidAndroid-17.0-20261118-miatoll-v13.1.zip [android_root]}
 T=${2:-$HOME/android/lineage}

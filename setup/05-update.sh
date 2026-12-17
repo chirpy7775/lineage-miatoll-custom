@@ -2,20 +2,23 @@
 # Update the ROM to the latest LineageOS 24.0 while keeping our patches
 # (DivestOS-style: clean upstream + our patches on top + build).
 #
-# Run INSIDE WSL:
+# Usage:
 #   bash 05-update.sh check     - changes nothing: fetches the latest Lineage, shows what is
 #                                 new and checks whether our patches still apply
-#   bash 05-update.sh run       - check; if everything applies: (backup) -> repo sync ->
-#                                 patches -> build -> zip in $OUT_DIR -> (backup)
+#   bash 05-update.sh run       - check; if everything applies: repo sync -> patches ->
+#                                 build -> zip in $OUT_DIR -> export patches to ../patches
 #   bash 05-update.sh continue  - resume run after a conflict was resolved by hand
 #
 # Device trees, kernel and blobs are our forks: this script does NOT update them, it only
 # reports whether crDroid / swiitchOFF have new commits (pull those deliberately, by hand).
 set -uo pipefail
 
+# Per-host settings (OUT_DIR, RELEASE_CERT_SHA256, ...) may live in this file
+CONF=${CONF:-$HOME/.config/lineage-miatoll.conf}
+[ -f "$CONF" ] && . "$CONF"
+
 T=${T:-$HOME/android/lineage}
 S=${S:-$(cd "$(dirname "$0")" && pwd)}       # directory containing build.sh
-BACKUP_SCRIPT=${BACKUP_SCRIPT:-}                 # optional backup script to run before/after
 OUT_DIR=${OUT_DIR:-$HOME/lineage-out}
 # Leading part of the SHA-256 fingerprint of your releasekey certificate (empty = no check).
 # The certificate is public (it is inside every OTA zip); the check guards against producing
@@ -166,9 +169,9 @@ build_and_package() {
   echo "Install: adb sideload this zip over the installed ROM (no Format Data needed)."
 }
 
-backup() {
-  if [ -n "$BACKUP_SCRIPT" ] && [ -f "$BACKUP_SCRIPT" ]; then say "Backup"; bash "$BACKUP_SCRIPT" | tail -3
-  else echo "(backup skipped: BACKUP_SCRIPT not set)"; fi
+# Our commits as patches in ../patches (rebased onto the new upstream by this update)
+export_patches() {
+  say "Exporting patches"; bash "$S/export-patches.sh" "$T" | tail -3
 }
 
 case "${1:-}" in
@@ -185,7 +188,6 @@ case "${1:-}" in
     say "Latest LineageOS ($REV)"; fetch_upstream
     test_apply || die "some patches conflict; the tree is untouched. Resolve them and run again."
     sp_old=$(security_patch)
-    backup
     say "Sync"
     stamp=$(date +%Y%m%d-%H%M)
     for p in "${PATCHED[@]}"; do      # keep our branches in refs/backup/, then go to clean upstream
@@ -201,7 +203,7 @@ case "${1:-}" in
     rm -f "$STATE"
     echo "  security patch: $sp_old -> $(security_patch)"
     build_and_package
-    backup
+    export_patches
     watch_forks
     ;;
   continue)
@@ -213,7 +215,7 @@ case "${1:-}" in
     apply_patches
     rm -f "$STATE"
     build_and_package
-    backup
+    export_patches
     watch_forks
     ;;
   *)

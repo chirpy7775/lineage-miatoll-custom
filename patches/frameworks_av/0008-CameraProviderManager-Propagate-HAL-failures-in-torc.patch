@@ -1,4 +1,4 @@
-From adf67689f5d79836b27271256b54ca7e4d8065b7 Mon Sep 17 00:00:00 2001
+From 1dffa4816fa121ad352c65187031e7d76ff0be8e Mon Sep 17 00:00:00 2001
 From: kleidione <kleidione@gmail.com>
 Date: Tue, 10 Nov 2026 10:15:52 -0300
 Subject: [PATCH 8/9] CameraProviderManager: Propagate HAL failures in torch

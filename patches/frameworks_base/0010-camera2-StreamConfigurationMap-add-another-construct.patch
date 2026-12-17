@@ -1,4 +1,4 @@
-From 1a0e966d4cd8c00585dcfbd2d5ba3696deb5b713 Mon Sep 17 00:00:00 2001
+From ef0e1d4ccedd497e8747dc722190de7effac9be8 Mon Sep 17 00:00:00 2001
 From: Pranav Vashi <neobuddy89@gmail.com>
 Date: Fri, 28 Mar 2025 00:12:49 +0530
 Subject: [PATCH 10/12] camera2: StreamConfigurationMap: add another

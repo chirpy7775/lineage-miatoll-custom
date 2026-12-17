@@ -40,8 +40,10 @@ manifest at pinned revisions; the proprietary blobs are extracted from the offic
 | `patches/<repository>/` | Our commits (`git format-patch`); `BASE.txt` holds the tree path, upstream, branch and the revision they apply to |
 | `setup/local_manifests/miatoll.xml` | Device trees, kernel and MIUI camera at the base revisions |
 | `setup/manifest-snapshot.xml` | LineageOS revisions this ROM was built from (optional, for an exact rebuild) |
-| `setup/01...05-*.sh` | WSL setup, sync, patches, blobs, updates |
-| `setup/build.sh` | Build (`m bacon`) |
+| `setup/01...05-*.sh` | Build host setup, sync, patches, blobs, updates |
+| `setup/build.sh` | Build: `bash setup/build.sh` for the ROM zip, `bash setup/build.sh Settings` for single modules |
+| `setup/export-patches.sh` | Exports our commits from the build tree back into `patches/` |
+| `tools/host-sync.sh` | Copies `setup/` and `patches/` to a remote build host and pulls exported patches back |
 
 Patched repositories: LineageOS (`frameworks/base`, `frameworks/av`, `packages/apps/Settings`,
 `lineage-sdk`, `hardware/nxp/nfc`, `system/zygote`), crDroid (`device/xiaomi/miatoll`,
@@ -57,7 +59,7 @@ https://sourceforge.net/projects/crdroid/files/miatoll/13.x/crDroidAndroid-17.0-
 
 The MIUI camera blobs are pulled by the manifest from the port author's repository (PLugo-AI).
 
-## Building from scratch (WSL, Ubuntu 24.04)
+## Building from scratch (Ubuntu 24.04 / Linux Mint 22)
 
 ```bash
 bash setup/01-setup-build-env.sh                 # packages, repo, ccache
@@ -100,6 +102,7 @@ ROM is built with the same keys and installed over the existing one.
 bash setup/05-update.sh check      # changes nothing: what is new in Lineage, do the patches apply,
                                    # are there new commits from crDroid / swiitchOFF
 bash setup/05-update.sh run        # if the patches apply: repo sync -> patches -> build -> zip in ~/lineage-out
+                                   # -> our patches re-exported into patches/ (they now sit on the new base)
 bash setup/05-update.sh continue   # after resolving a conflict by hand
 ```
 
@@ -107,7 +110,15 @@ bash setup/05-update.sh continue   # after resolving a conflict by hand
 - Before syncing, our branches are saved to `refs/backup/pre-update-*` in each repository.
 - Device trees and kernel are not updated by the script; it only reports new upstream commits.
 - `RELEASE_CERT_SHA256=<leading part of the releasekey certificate SHA-256>` enables a signature check
-  of the resulting zip.
+  of the resulting zip. Settings like this and `OUT_DIR` can live in `~/.config/lineage-miatoll.conf`
+  on the build host.
+
+## Working on changes
+
+The patches are the source of truth: commit changes in the build tree, then run
+`bash setup/export-patches.sh` (or `bash tools/host-sync.sh pull` from another machine) and commit
+the refreshed `patches/` here. Only modules that changed need rebuilding while experimenting:
+`bash setup/build.sh <module>` and push the result with `adb`.
 
 ## Credits
 

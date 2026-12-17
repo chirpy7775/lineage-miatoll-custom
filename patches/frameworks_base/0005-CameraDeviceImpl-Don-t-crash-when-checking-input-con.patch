@@ -1,4 +1,4 @@
-From 3db24d5135c9e51f9234d809407243ff2bd701c2 Mon Sep 17 00:00:00 2001
+From ab4f2e46e228f9056096777c75d1977d462139bb Mon Sep 17 00:00:00 2001
 From: Xayah <zds1249475336@gmail.com>
 Date: Sat, 29 Oct 2022 02:53:08 +0800
 Subject: [PATCH 05/12] CameraDeviceImpl: Don't crash when checking input

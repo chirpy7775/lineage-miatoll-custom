@@ -1,4 +1,4 @@
-From 8f6c66143793266678752512f6a38730f90f7ea7 Mon Sep 17 00:00:00 2001
+From a471929820dab212d6b8a319b0d63aec34a8d24d Mon Sep 17 00:00:00 2001
 From: John Galt <johngaltfirstrun@gmail.com>
 Date: Tue, 28 Jan 2025 13:01:49 -0500
 Subject: [PATCH 7/9] CameraProviderExtension: add enabled bool and always set
