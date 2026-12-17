@@ -194,7 +194,7 @@ case "${1:-}" in
     done
     mapfile -t ALL < <(cd "$T" && repo list -p)
     LIST=(); for p in "${ALL[@]}"; do [[ " ${OURS[*]} " == *" $p "* ]] || LIST+=("$p"); done
-    repo_sync_retry "$HOME/update-sync.log" -c -j8 --no-tags --no-clone-bundle --force-sync "${LIST[@]}"
+    repo_sync_retry "$HOME/update-sync.log" -c -j8 --no-tags --no-clone-bundle --optimized-fetch --force-sync "${LIST[@]}"
     say "Applying patches"
     printf '%s\n' "${PATCHED[@]}" > "$STATE"
     apply_patches
