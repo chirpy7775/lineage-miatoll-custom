@@ -4,9 +4,9 @@
 # to rebuild the ROM (see 02/03/04).
 #  - LineageOS repositories: our commits on top of the merge-base with m/lineage-24.0;
 #  - forks from local_manifests/miatoll.xml: our commits on top of the pinned revision.
-# Usage: bash export-patches.sh [~/android/lineage]
+# Usage: bash export-patches.sh [~/android/lineage-miatoll]
 set -euo pipefail
-T=${1:-${T:-$HOME/android/lineage}}
+T=${1:-${T:-$HOME/android/lineage-miatoll}}
 S=$(cd "$(dirname "$0")" && pwd)
 OUT=$(cd "$S/.." && pwd)/patches
 REV=lineage-24.0

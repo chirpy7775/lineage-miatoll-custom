@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Applies patches/ to the synced tree (after repo sync).
-# Usage: bash 03-apply-patches.sh [~/android/lineage]
+# Usage: bash 03-apply-patches.sh [~/android/lineage-miatoll]
 set -euo pipefail
-T=${1:-$HOME/android/lineage}
+T=${1:-$HOME/android/lineage-miatoll}
 P=$(cd "$(dirname "$0")/../patches" && pwd)
 for d in "$P"/*/; do
   path=$(sed -n 's/^path: //p' "$d/BASE.txt"); base=$(sed -n 's/^base: //p' "$d/BASE.txt")

@@ -2,7 +2,7 @@
 # Build LineageOS 24 for miatoll (release-keys from vendor/lineage-priv/keys).
 # Usage: bash build.sh            - full ROM zip (m bacon)
 #        bash build.sh <targets>  - only these modules, e.g. `bash build.sh Settings`
-T=${T:-$HOME/android/lineage}
+T=${T:-$HOME/android/lineage-miatoll}
 export PATH=~/bin:$PATH USE_CCACHE=1 CCACHE_EXEC=/usr/bin/ccache CCACHE_DIR=$HOME/.ccache
 cd "$T" || exit 1
 source build/envsetup.sh

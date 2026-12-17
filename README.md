@@ -57,7 +57,7 @@ frameworks overlay (`device/xiaomi/sm6250-common/overlay/SM6250Frameworks/res/va
 `config_duressPasswordSupported`, `config_strongCredentialScrypt`, `config_wifiTetherExtraSettings`,
 `config_usbPortSecuritySupported`, `config_networkAccessRestrictedByDefault`,
 `config_settingsWritesIgnoredPackages`. Without them a device built from the same tree behaves like
-official LineageOS, so other device projects can share the tree.
+official LineageOS.
 
 ## Proprietary files
 
@@ -73,14 +73,14 @@ The MIUI camera blobs are pulled by the manifest from the port author's reposito
 ```bash
 bash setup/01-setup-build-env.sh                 # packages, repo, ccache
 bash setup/02-sync-lineage.sh                    # repo init + sync LineageOS 24.0
-cp setup/local_manifests/miatoll.xml ~/android/lineage/.repo/local_manifests/
+cp setup/local_manifests/miatoll.xml ~/android/lineage-miatoll/.repo/local_manifests/
 bash setup/02-sync-lineage.sh                    # sync the miatoll trees, kernel and camera
 bash setup/03-apply-patches.sh                   # our patches (first: the device tree carries blob fixups)
 bash setup/04-extract-blobs.sh /path/to/crDroidAndroid-17.0-20261118-miatoll-v13.1.zip
 
 # Signing keys (your own, never publish them). The standard LineageOS key set, plus the
 # separate "miuicamera" key that the isolated MIUI camera is signed with (the build fails without it):
-cd ~/android/lineage
+cd ~/android/lineage-miatoll
 mkdir -p vendor/lineage-priv && cp -r lineage/scripts/lineage-priv-template vendor/lineage-priv/keys
 cd vendor/lineage-priv/keys && ./keys.sh && ./make_key.sh miuicamera && cd -
 
@@ -91,8 +91,8 @@ To rebuild from exactly the LineageOS revisions this ROM was built from (instead
 `lineage-24.0`), sync with the snapshot before applying the patches:
 
 ```bash
-cp setup/manifest-snapshot.xml ~/android/lineage/.repo/manifests/miatoll-snapshot.xml
-cd ~/android/lineage && repo sync -c -j8 --no-tags -m miatoll-snapshot.xml
+cp setup/manifest-snapshot.xml ~/android/lineage-miatoll/.repo/manifests/miatoll-snapshot.xml
+cd ~/android/lineage-miatoll && repo sync -c -j8 --no-tags -m miatoll-snapshot.xml
 ```
 
 The snapshot pins only LineageOS itself; the device trees, kernel and camera are pinned by

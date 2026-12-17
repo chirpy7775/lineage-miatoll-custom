@@ -17,7 +17,7 @@ set -uo pipefail
 CONF=${CONF:-$HOME/.config/lineage-miatoll.conf}
 [ -f "$CONF" ] && . "$CONF"
 
-T=${T:-$HOME/android/lineage}
+T=${T:-$HOME/android/lineage-miatoll}
 S=${S:-$(cd "$(dirname "$0")" && pwd)}       # directory containing build.sh
 OUT_DIR=${OUT_DIR:-$HOME/lineage-out}
 # Leading part of the SHA-256 fingerprint of your releasekey certificate (empty = no check).

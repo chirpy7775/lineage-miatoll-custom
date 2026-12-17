@@ -4,7 +4,7 @@
 set -uo pipefail
 export PATH="$HOME/bin:$PATH"
 
-SRC=~/android/lineage
+SRC=~/android/lineage-miatoll
 mkdir -p "$SRC" && cd "$SRC" || exit 1
 
 if [ ! -d .repo ]; then
