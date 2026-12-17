@@ -2,6 +2,7 @@
 <manifest>
   <remote name="aosp" fetch="https://android.googlesource.com" review="android-review.googlesource.com" revision="refs/tags/android-17.0.0_r1" />
   <remote name="github" fetch=".." review="review.lineageos.org" />
+  <remote name="private" fetch="ssh://git@github.com" />
   <default remote="github" revision="refs/heads/lineage-24.0" sync-j="4" sync-c="true" />
   
   <project name="LineageOS/android" path="android" revision="8f999e214b9134cad51f34ff78ac62cb9c1db8a1" dest-branch="refs/heads/lineage-24.0" />
@@ -47,7 +48,7 @@
   <project name="LineageOS/android_external_chromium-webview_prebuilt_arm64" path="external/chromium-webview/prebuilt/arm64" revision="64d45030590c6d08f043d1e8106527c01ef234f6" dest-branch="main" groups="pdk" />
   <project name="LineageOS/android_external_chromium-webview_prebuilt_x86" path="external/chromium-webview/prebuilt/x86" revision="ae0c2dbdd1adb8178ee667598fc4ea7a3617635f" dest-branch="main" groups="pdk" />
   <project name="LineageOS/android_external_chromium-webview_prebuilt_x86_64" path="external/chromium-webview/prebuilt/x86_64" revision="196df0260cd2d7ecdd94926c010202dc6162d391" dest-branch="main" groups="pdk" />
-  <project name="LineageOS/android_external_cldr" path="external/cldr" revision="412929f8652bc3df352af8c9084338ed836d4360" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
+  <project name="LineageOS/android_external_cldr" path="external/cldr" revision="fed3f41f799a5c865a8dd0437f4df0c2a6654cef" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_conscrypt" path="external/conscrypt" revision="7d70588493fa4561f3050abe41ab1c6b5fdac712" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_dng_sdk" path="external/dng_sdk" revision="104f789f8d920ee34ef7e5d4a374dc4b41760399" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_dtc" path="external/dtc" revision="c1197f56b8f468effbbf5e79feae353c4280e2ea" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
@@ -58,7 +59,7 @@
   <project name="LineageOS/android_external_gptfdisk" path="external/gptfdisk" revision="1b4c182411747173deb1a5cccdcdd3d36b87295b" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_hplip" path="external/hplip" revision="74b6832b22713873998559bc788f275ff90b95cd" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_htop" path="external/htop" revision="ff411eb6f0b716294440dbb5b24a090a1ad67af9" dest-branch="refs/heads/lineage-24.0" />
-  <project name="LineageOS/android_external_icu" path="external/icu" revision="00c713278f65a4db343c388f0c4f8501f70387b9" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
+  <project name="LineageOS/android_external_icu" path="external/icu" revision="e4e9fb105b01b154d6db0a194808fb3c2f1eb9c4" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_json-c" path="external/json-c" revision="53b84fa96d174d7debafa3ac560dc36271872637" dest-branch="refs/heads/lineage-24.0" groups="qcom,qssi" />
   <project name="LineageOS/android_external_libcupsfilters" path="external/libcupsfilters" revision="69f64894c810da761c18d1c1be4465c4b650e1b5" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_external_libhevc" path="external/libhevc" revision="e0c3a0dc07174cf6b5821e12711bd5a73e70ebf6" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
@@ -155,7 +156,7 @@
   <project name="LineageOS/android_hardware_qcom_wlan" path="hardware/qcom-caf/wlan" revision="fdffc7b6c9bf385f529182f61be3fa46c5304731" dest-branch="lineage-24.0-caf" groups="kaanapali-wlan,qcom" />
   <project name="LineageOS/android_hardware_st_nfc" path="hardware/st/nfc" revision="7cf8d50bd425329cff555fe94dd64b20c89ad18a" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_kernel_configs" path="kernel/configs" revision="200b3987b78fc25015bf826b281f0c3851daf146" dest-branch="refs/heads/lineage-24.0" groups="pdk,vts" />
-  <project name="LineageOS/android_libcore" path="libcore" revision="4ebfb391ee0109d16abe6e2bc965724b940928c5" dest-branch="refs/heads/lineage-24.0" groups="pdk,sysui-studio" />
+  <project name="LineageOS/android_libcore" path="libcore" revision="13a47e53a9ac5072e65580636d4d002935e80294" dest-branch="refs/heads/lineage-24.0" groups="pdk,sysui-studio" />
   <project name="LineageOS/android_lineage-sdk" path="lineage-sdk" revision="68ee4b71803d1d9174604ac2ecd58dd73a6d5457" dest-branch="refs/heads/lineage-24.0" />
   <project name="LineageOS/android_packages_apps_Aperture" path="packages/apps/Aperture" revision="8595beffadd084e710e4cb7e3bbfd0b47a0129d1" dest-branch="refs/heads/lineage-24.0" />
   <project name="LineageOS/android_packages_apps_AudioFX" path="packages/apps/AudioFX" revision="45ee08da9b2b486b711223c465ff291b9e8537fc" dest-branch="refs/heads/lineage-24.0" />
@@ -209,7 +210,7 @@
   <project name="LineageOS/android_packages_modules_Connectivity" path="packages/modules/Connectivity" revision="7c04d866538e6f689823b769fb5c1e614ca0e295" dest-branch="refs/heads/lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
   <project name="LineageOS/android_packages_modules_CrashRecovery" path="packages/modules/CrashRecovery" revision="c4cbf2eaff7a83b3972c615adf2a657b9ac0d55d" dest-branch="refs/heads/lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
   <project name="LineageOS/android_packages_modules_ImsMedia" path="packages/modules/ImsMedia" revision="aa3e6c5f070238cae1ec05d9997e6ac021a1e22e" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
-  <project name="LineageOS/android_packages_modules_ImsStack" path="packages/modules/ImsStack" revision="1e3981c23117d75d5ad304b32bb030327ad33eaa" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
+  <project name="LineageOS/android_packages_modules_ImsStack" path="packages/modules/ImsStack" revision="473390b941c68e47feada8f0f59a52fe874b00a5" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_packages_modules_IntentResolver" path="packages/modules/IntentResolver" revision="e3670d5711c7e806cfbdb44c6e9963a95300faba" dest-branch="refs/heads/lineage-24.0" groups="pdk,sysui-studio" />
   <project name="LineageOS/android_packages_modules_Media" path="packages/modules/Media" revision="f55cae1d054433b9a2a0f3669bb0a62399cbd3a3" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_packages_modules_NeuralNetworks" path="packages/modules/NeuralNetworks" revision="1905cbda6547b5658a71d00f8fdd4cebb1abddc5" dest-branch="refs/heads/lineage-24.0" groups="pdk-cw-fs,pdk-fs" />
@@ -260,7 +261,7 @@
   <project name="LineageOS/android_system_netd" path="system/netd" revision="fb7e47052620fd1139522e2b3d1343c8680f7c0f" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_system_security" path="system/security" revision="123cc4af487922618cd99f28d05736e47eba7b00" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_system_sepolicy" path="system/sepolicy" revision="50f04a0f2c10954c74fb4df1947db338332430d8" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
-  <project name="LineageOS/android_system_timezone" path="system/timezone" revision="cbd571efcf6b551ba83a31147ec7a06182f8ec31" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
+  <project name="LineageOS/android_system_timezone" path="system/timezone" revision="88246c5f7a43c8bdec63df80d05c729e7c53b091" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_system_update_engine" path="system/update_engine" revision="b12fb307bb2f96c06370d143e38c3630f14044e0" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_system_usb" path="system/usb" revision="2c8cc049b8d42dee64c361e0d1f27ca051f2d1be" dest-branch="refs/heads/lineage-24.0" groups="pdk" />
   <project name="LineageOS/android_system_vold" path="system/vold" revision="98ced3cebfbd68ac216f0ed2a13e450fe237363c" dest-branch="refs/heads/lineage-24.0" groups="pdk" />

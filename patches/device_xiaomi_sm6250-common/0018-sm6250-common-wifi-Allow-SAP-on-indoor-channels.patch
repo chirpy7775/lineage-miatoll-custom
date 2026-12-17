@@ -1,0 +1,25 @@
+From 518e8e85c5b8cad61a16867ad1e92c0b1bc875ee Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Fri, 18 Dec 2026 01:36:46 +0300
+Subject: [PATCH 18/18] sm6250-common: wifi: Allow SAP on indoor channels
+
+---
+ wifi/WCNSS_qcom_cfg.ini | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/wifi/WCNSS_qcom_cfg.ini b/wifi/WCNSS_qcom_cfg.ini
+index 6d78201..e1ada2a 100644
+--- a/wifi/WCNSS_qcom_cfg.ini
++++ b/wifi/WCNSS_qcom_cfg.ini
+@@ -162,6 +162,11 @@ gEnableMCCMode=1
+ #   without SAP restart by sending (E)CSA
+ gWlanMccToSccSwitchMode = 3
+ 
++# Allow SAP on indoor channels (5170-5250 MHz, ch 36-48). Force SCC above moves the
++# SAP to the STA channel; without this the driver then stops the SAP about a minute
++# later because the channel is passive (no IR) for SAP.
++gindoor_channel_support=1
++
+ # 1=enable STBC; 0=disable STBC
+ gEnableRXSTBC=1
+ 
