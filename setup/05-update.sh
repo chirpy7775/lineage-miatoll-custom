@@ -146,27 +146,13 @@ EOF
   done
 }
 
-build_and_package() {
-  local log=$HOME/build.log zip dst sha cert
+build_and_package() {   # build.sh copies the zip to $OUT_DIR and checks its signature
+  local log=$HOME/build.log
   say "Build (log: $log)"
-  bash "$S/build.sh" > "$log" 2>&1
-  grep -q "build completed successfully" "$log" || die "build failed, see $log"
-  zip=$(ls -t "$T"/out/target/product/miatoll/lineage-24.0-*-UNOFFICIAL-miatoll.zip | head -1)
-  mkdir -p "$OUT_DIR"
-  dst=$OUT_DIR/lineage-24.0-$(date +%Y%m%d)-release-keys-miatoll.zip
-  [ -e "$dst" ] && dst=${dst%.zip}-$(date +%H%M).zip
-  cp "$zip" "$dst"
-  sha=$(sha256sum "$dst" | cut -c1-64)
-  cert=$(unzip -p "$dst" META-INF/com/android/otacert | openssl x509 -noout -fingerprint -sha256 | sed 's/.*=//')
-  if [ -n "$RELEASE_CERT_SHA256" ]; then
-    case "$cert" in
-      "$RELEASE_CERT_SHA256"*) ;;
-      *) die "the zip is NOT signed with your key ($cert): it cannot be installed over the current ROM";;
-    esac
-  fi
-  printf '\nDone:\n  %s\n  sha256 %s\n  signed by %s...\n  security patch: %s\n' \
-    "$dst" "$sha" "${cert:0:11}" "$(security_patch)"
-  echo "Install: adb sideload this zip over the installed ROM (no Format Data needed)."
+  OUT_DIR=$OUT_DIR RELEASE_CERT_SHA256=$RELEASE_CERT_SHA256 bash "$S/build.sh" > "$log" 2>&1 \
+    || die "build failed, see $log"
+  sed -n '/^Done:/,$p' "$log"
+  echo "  security patch: $(security_patch)"
 }
 
 # Our commits as patches in ../patches (rebased onto the new upstream by this update)
