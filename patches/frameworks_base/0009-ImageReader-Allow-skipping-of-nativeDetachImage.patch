@@ -1,7 +1,7 @@
 From dff36ee50a0f73515e57459d4429ec31a3f6a9d6 Mon Sep 17 00:00:00 2001
 From: minaripenguin <minaripenguin@users.noreply.github.com>
 Date: Sun, 28 Jul 2024 21:01:24 +0800
-Subject: [PATCH 09/15] ImageReader: Allow skipping of nativeDetachImage
+Subject: [PATCH 09/27] ImageReader: Allow skipping of nativeDetachImage
 
 * for leica/miui camera ports
 

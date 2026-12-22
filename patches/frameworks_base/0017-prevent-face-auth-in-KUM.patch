@@ -1,0 +1,24 @@
+From a8e3053b7721f8cd436ea9607ed3e58bbedecde4 Mon Sep 17 00:00:00 2001
+From: Fred Underwood <underwoodfred@proton.me>
+Date: Sun, 22 Dec 2024 06:57:38 +1000
+Subject: [PATCH 17/27] prevent face auth in KUM
+
+---
+ .../src/com/android/keyguard/KeyguardUpdateMonitor.java       | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
+index 2fc69dafed82..58b7e1819f8c 100644
+--- a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
++++ b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
+@@ -1285,6 +1285,10 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, CoreSt
+ 
+     private void handleFaceAuthenticated(int authUserId, boolean isStrongBiometric) {
+         Trace.beginSection("KeyGuardUpdateMonitor#handlerFaceAuthenticated");
++        if (true) {
++            throw new IllegalStateException(
++                    "Face authentication support has not been added to Graphene's MFA!");
++        }
+         if (mGoingToSleep) {
+             mLogger.d("Aborted successful auth because device is going to sleep.");
+             return;

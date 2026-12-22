@@ -1,0 +1,24 @@
+From be19de6423eba59d179c0190ba570a6a22bbe402 Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Tue, 22 Dec 2026 05:01:28 +0300
+Subject: [PATCH 18/18] Settings: Import LockDomain.Primary in
+ ScreenLockSettings
+
+Change-Id: I99c49c36ba04e7ac15ef12bd1126b86c262a975f
+---
+ .../settings/security/screenlock/ScreenLockSettings.java        | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/src/com/android/settings/security/screenlock/ScreenLockSettings.java b/src/com/android/settings/security/screenlock/ScreenLockSettings.java
+index b1b4d1a8704..b466a68d54d 100644
+--- a/src/com/android/settings/security/screenlock/ScreenLockSettings.java
++++ b/src/com/android/settings/security/screenlock/ScreenLockSettings.java
+@@ -16,6 +16,8 @@
+ 
+ package com.android.settings.security.screenlock;
+ 
++import static com.android.internal.widget.LockDomain.Primary;
++
+ import android.app.Activity;
+ import android.app.settings.SettingsEnums;
+ import android.content.Context;

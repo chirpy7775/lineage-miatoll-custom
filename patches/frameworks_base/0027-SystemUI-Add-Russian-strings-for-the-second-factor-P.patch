@@ -1,0 +1,27 @@
+From f8440c69a2b7e66a650365f03ea334da38795e38 Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Tue, 22 Dec 2026 04:22:18 +0300
+Subject: [PATCH 27/27] SystemUI: Add Russian strings for the second factor PIN
+
+Change-Id: I4924ac6853cbed546a900be6a0babcb9f2465635
+---
+ .../res-keyguard/values-ru/strings_second_factor.xml   | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+ create mode 100644 packages/SystemUI/res-keyguard/values-ru/strings_second_factor.xml
+
+diff --git a/packages/SystemUI/res-keyguard/values-ru/strings_second_factor.xml b/packages/SystemUI/res-keyguard/values-ru/strings_second_factor.xml
+new file mode 100644
+index 000000000000..f802e2ee9518
+--- /dev/null
++++ b/packages/SystemUI/res-keyguard/values-ru/strings_second_factor.xml
+@@ -0,0 +1,10 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Second factor PIN, ported from GrapheneOS. SPDX-License-Identifier: Apache-2.0 -->
++<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
++    <string name="keyguard_enter_your_biometric_second_factor_pin">Введите второй PIN-код</string>
++    <string name="keyguard_enter_biometric_second_factor_pin">Введите второй PIN-код</string>
++    <string name="kg_wrong_biometric_second_factor_pin">Неверный второй PIN-код</string>
++    <string name="kg_wrong_biometric_second_factor_pin_try_again">Неверный второй PIN-код. Повторите попытку.</string>
++    <string name="kg_primary_auth_locked_out_biometric_second_factor_pin">Слишком много неудачных попыток ввода второго PIN-кода</string>
++    <string name="kg_too_many_failed_biometric_second_factor_pin_attempts_dialog_message">Второй PIN-код введён неверно <xliff:g id="number">%1$d</xliff:g> раз.\n\nТеперь нужен основной способ разблокировки.</string>
++</resources>

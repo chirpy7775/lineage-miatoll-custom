@@ -1,7 +1,7 @@
 From a6f1171be5d4ba4e59faf1644ba1c738d1d42c4b Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Thu, 17 Dec 2026 22:30:56 +0300
-Subject: [PATCH 9/9] Settings: Wi-Fi hotspot: Show the extra settings only
+Subject: [PATCH 09/18] Settings: Wi-Fi hotspot: Show the extra settings only
  with config_wifiTetherExtraSettings
 
 Change-Id: Ie073854b42372ea6174a8a146d4b7efb5ea1484a

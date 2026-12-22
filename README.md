@@ -11,6 +11,8 @@ manifest at pinned revisions; the proprietary blobs are extracted from the offic
 
 - **Duress password** (from GrapheneOS): entering it on the lock screen wipes the encryption keys
   and powers the phone off.
+- **Second factor PIN** (from GrapheneOS, branch `17`): a PIN asked for after the fingerprint on the
+  lock screen.
 - **USB-C port security** (from GrapheneOS) instead of LineageOS "Restrict USB", with kernel support.
 - **Stronger scrypt** for the lock screen credential: N=2^16, r=8, p=1 (64 MB, ~0.35-0.6 s per attempt).
 - **Charging:** charging bypass (run from the charger without charging the battery), speed selection

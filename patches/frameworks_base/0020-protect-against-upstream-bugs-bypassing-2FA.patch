@@ -1,0 +1,22 @@
+From d3fd8a4cc9d0f95c39268f56d304e090143ca3c6 Mon Sep 17 00:00:00 2001
+From: Daniel Micay <daniel.micay@grapheneos.org>
+Date: Tue, 14 Jan 2025 18:41:55 -0500
+Subject: [PATCH 20/27] protect against upstream bugs bypassing 2FA
+
+---
+ .../systemui/statusbar/phone/BiometricUnlockController.java     | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/packages/SystemUI/src/com/android/systemui/statusbar/phone/BiometricUnlockController.java b/packages/SystemUI/src/com/android/systemui/statusbar/phone/BiometricUnlockController.java
+index 86c37e52c914..83ec27a93a66 100644
+--- a/packages/SystemUI/src/com/android/systemui/statusbar/phone/BiometricUnlockController.java
++++ b/packages/SystemUI/src/com/android/systemui/statusbar/phone/BiometricUnlockController.java
+@@ -655,7 +655,7 @@ public class BiometricUnlockController extends KeyguardUpdateMonitorCallback imp
+         if (!deviceInteractive) {
+             if (!keyguardShowing && !mScreenOffAnimationController.isKeyguardShowDelayed()) {
+                 if (mKeyguardStateController.isUnlocked()) {
+-                    return MODE_WAKE_AND_DISMISS;
++                    return MODE_ONLY_WAKE;
+                 }
+                 return MODE_ONLY_WAKE;
+             } else if (mDozeScrimController.isPulsing() && unlockingAllowed) {

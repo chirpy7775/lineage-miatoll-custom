@@ -1,7 +1,7 @@
 From ab4f2e46e228f9056096777c75d1977d462139bb Mon Sep 17 00:00:00 2001
 From: Xayah <zds1249475336@gmail.com>
 Date: Sat, 29 Oct 2022 02:53:08 +0800
-Subject: [PATCH 05/15] CameraDeviceImpl: Don't crash when checking input
+Subject: [PATCH 05/27] CameraDeviceImpl: Don't crash when checking input
  configuration failed
 
 * For some reason, some devices(like cas) which ported miui camera could not take 48mp photos because of this exception, so we just catch it to make it work.

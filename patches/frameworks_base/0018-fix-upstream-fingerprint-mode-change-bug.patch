@@ -1,0 +1,26 @@
+From 03e4cb192afa3a5f2f43e63688a2377a8246f74b Mon Sep 17 00:00:00 2001
+From: Fred Underwood <underwoodfred@proton.me>
+Date: Sun, 22 Dec 2024 06:59:14 +1000
+Subject: [PATCH 18/27] fix upstream fingerprint mode change bug
+
+---
+ .../src/com/android/keyguard/KeyguardUpdateMonitor.java     | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
+index 58b7e1819f8c..2f4f75e9ea50 100644
+--- a/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
++++ b/packages/SystemUI/src/com/android/keyguard/KeyguardUpdateMonitor.java
+@@ -2810,6 +2810,12 @@ public class KeyguardUpdateMonitor implements TrustManager.TrustListener, CoreSt
+                     return;
+                 }
+             }
++            // Calling #startListeningForFingerprint while in BIOMETRIC_STATE_RUNNING is wrong
++            // because starting the new detect/authenticate will trigger an error on the existing
++            // detect/authenticate and #handleFingerprintError will set the cancel signal to null
++            // and state to BIOMETRIC_STATE_STOPPED. Upstream's implementation is caught by their
++            // own bug catcher, mLogger.logUnexpectedFpCancellationSignalState().
++            stopListeningForFingerprint();
+             startListeningForFingerprint(runDetect);
+         }
+     }

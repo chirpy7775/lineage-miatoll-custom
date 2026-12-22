@@ -1,7 +1,7 @@
 From 78144f1e31fe8796133ed640909af80998a5a883 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Thu, 17 Dec 2026 22:30:55 +0300
-Subject: [PATCH 8/9] Settings: duress: Show the entry only with
+Subject: [PATCH 08/18] Settings: duress: Show the entry only with
  config_duressPasswordSupported
 
 Change-Id: I164dfe5aced97c27be69e40d7736862af6e8c0f4

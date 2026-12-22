@@ -1,0 +1,34 @@
+From eb93ad98b1430386759a99eb0278495c62e6d8c7 Mon Sep 17 00:00:00 2001
+From: chirpy7775 <>
+Date: Tue, 22 Dec 2026 04:22:18 +0300
+Subject: [PATCH 16/18] Settings: Add Russian strings for the second factor PIN
+
+Change-Id: I57a651387161cb5e18ad0cc0895965236642747e
+---
+ res/values-ru/strings_second_factor.xml | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+ create mode 100644 res/values-ru/strings_second_factor.xml
+
+diff --git a/res/values-ru/strings_second_factor.xml b/res/values-ru/strings_second_factor.xml
+new file mode 100644
+index 00000000000..e5eab9a988d
+--- /dev/null
++++ b/res/values-ru/strings_second_factor.xml
+@@ -0,0 +1,17 @@
++<?xml version="1.0" encoding="utf-8"?>
++<!-- Second factor PIN, ported from GrapheneOS. SPDX-License-Identifier: Apache-2.0 -->
++<resources>
++    <string name="biometric_second_factor_pin_choose_header">Задайте второй PIN-код</string>
++    <string name="biometric_second_factor_confirm_header">Повторите второй PIN-код</string>
++    <string name="biometric_second_factor_pin_description">Этот PIN-код нужно будет вводить после отпечатка пальца, чтобы разблокировать устройство.</string>
++    <string name="biometric_second_factor_pin_change_failed">Не удалось изменить второй PIN-код</string>
++    <string name="biometric_second_factor_pin_settings_title">Второй PIN-код</string>
++    <string name="biometric_second_factor_pin_settings_category_title">Настройки</string>
++    <string name="biometric_second_factor_pin_change_title">Изменить PIN-код</string>
++    <string name="biometric_second_factor_pin_delete_title">Удалить PIN-код</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_title">Удалить второй PIN-код?</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_message">При разблокировке по отпечатку рекомендуется всегда использовать второй PIN-код. Без него устройство защищено хуже.</string>
++    <string name="biometric_second_factor_pin_delete_confirmation_dialog_positive_button">Удалить</string>
++    <string name="biometric_second_factor_pin_title">Второй PIN-код</string>
++    <string name="biometric_second_factor_pin_setup_summary">Не задан</string>
++</resources>
