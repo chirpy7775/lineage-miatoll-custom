@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- miatoll for LineageOS 24.0. Every repository is pinned to the revision the patches in
-     patches/ are based on (applied by setup/03-apply-patches.sh). The proprietary blobs
-     vendor/xiaomi/{miatoll,sm6250-common} are created by setup/04-extract-blobs.sh. -->
+     patches/ are based on (applied by ./los sync). The proprietary blobs
+     vendor/xiaomi/{miatoll,sm6250-common} are created by ./los blobs. -->
 <manifest>
   <remote name="crdroid"    fetch="https://github.com/crdroidandroid" />
   <remote name="swiitchoff" fetch="https://github.com/swiitchOFF-miatoll" />

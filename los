@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# One command for everything: get the LineageOS sources, patch, build, sign, update.
+set -euo pipefail
+cd "$(dirname "$(readlink -f "$0")")"
+source scripts/common.sh
+
+usage() {
+  cat <<EOF
+Build LineageOS $VERSION for the $NAME ($DEVICE) with the patches of this project.
+
+First time (in this order):
+  ./los setup              check this computer, install what is missing
+  ./los sync               download the sources, apply the patches
+  ./los keys               create your signing keys (once)
+  ./los build              build and sign
+  then docs/INSTALL.md     put it on the phone
+
+Later:
+  ./los update             newest LineageOS + the patches + build
+  ./los update --check     only show whether there is something new and whether the patches still fit
+  ./los status             sources, patches and builds on this computer
+
+If the newest LineageOS does not build or a patch does not fit:
+  ./los sync --tested      exactly the LineageOS revisions of our last working build
+
+Working on the patches (docs/MAINTAINING.md):
+  ./los patch [--reset]    apply patches/ to the sources
+  ./los export [<repo>]    save commits made in the sources as patches
+  ./los build <module>...  build only these modules, e.g. ./los build Settings
+  ./los tested             remember the revisions of the last build as working (tested/)
+
+Settings: copy los.conf.example to los.conf.
+EOF
+}
+
+cmd=${1:-help}; [ $# -eq 0 ] || shift
+case $cmd in
+  help|-h|--help) usage ;;
+  setup)  exec scripts/setup.sh "$@" ;;
+  sync)   exec scripts/sync.sh "$@" ;;
+  blobs)  exec scripts/blobs.sh "$@" ;;
+  keys)   exec scripts/keys.sh "$@" ;;
+  patch)  exec scripts/apply.sh "$@" ;;
+  export) exec scripts/export-patches.sh "$@" ;;
+  build)  exec scripts/build.sh "$@" ;;
+  tested)
+    b=$(last_build); [ -f "$b/revisions/lineage.xml" ] || die "no finished build on this computer"
+    mkdir -p tested; cp "$b"/revisions/*.xml tested/
+    echo "tested/ now has the revisions of $b. Commit it together with patches/."
+    ;;
+  update)
+    force=
+    case "${1:-}" in
+      --check) exec scripts/sync.sh --check ;;
+      --force) force=1 ;;
+      "") ;;
+      *) die "unknown option $1" ;;
+    esac
+    need_tree
+    [ -s "$KEYS/releasekey.pk8" ] || die "no signing keys yet. Start with: ./los help"
+    scripts/sync.sh
+    if [ -z "$force" ] && [ "$(cat "$STATE/built" 2>/dev/null)" = "$(sources_hash)" ]; then
+      log "nothing new since the last build: $(last_build)"
+      echo "To build anyway: ./los update --force"
+      exit 0
+    fi
+    exec scripts/build.sh
+    ;;
+  status)
+    echo "Phone:      $NAME ($DEVICE)"
+    echo "Sources:    $LOS_TREE"
+    if [ ! -f "$LOS_TREE/build/envsetup.sh" ]; then echo "            not downloaded yet, run ./los sync"; exit 0; fi
+    echo "LineageOS:  $VERSION, last sync $(cat "$STATE/synced" 2>/dev/null || echo unknown)"
+    scripts/apply.sh --check-clean >/dev/null 2>&1 && echo "Patches:    no unsaved changes in the sources" \
+      || echo "Patches:    the sources have commits or edits that are not in patches/ (./los patch shows them)"
+    [ -s "$KEYS/releasekey.pk8" ] && echo "Keys:       $KEYS" || echo "Keys:       none, run ./los keys"
+    echo "Free disk:  $(df -h --output=avail "$LOS_TREE" | tail -1 | tr -d ' ')"
+    b=$(last_build); echo "Last build: ${b:-none}"
+    [ -z "$b" ] || echo "            security patch $(ota_field "$b" post-security-patch-level)"
+    ;;
+  *) echo "Unknown command: $cmd" >&2; echo; usage; exit 1 ;;
+esac

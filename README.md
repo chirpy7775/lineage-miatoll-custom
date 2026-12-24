@@ -1,139 +1,93 @@
-# LineageOS 24 (Android 17) for Xiaomi miatoll: unofficial build
+# LineageOS 24 for the Redmi Note 9 Pro family (miatoll)
 
-A personal, unofficial LineageOS 24.0 build for the Redmi Note 9 Pro / 9S / Poco M2 Pro (miatoll)
-with security additions and fixes for this hardware. Not affiliated with LineageOS, crDroid or GrapheneOS.
+Build your own [LineageOS](https://lineageos.org) 24 (Android 17) for the Redmi Note 9 Pro, 9S, 9
+Pro Max, Note 10 Lite and POCO M2 Pro (miatoll), with security features from GrapheneOS and fixes
+for this phone. One command, `./los`, downloads the sources, applies the patches from this
+repository, builds, signs with your own keys, and later updates everything to the newest LineageOS.
 
-This repository holds **only our changes, as patches**, plus the build scripts. The upstream
-repositories (LineageOS, crDroid device trees, RedCherry kernel, MIUI camera port) are pulled by the
-manifest at pinned revisions; the proprietary blobs are extracted from the official crDroid build.
+It is a personal project, **not affiliated with LineageOS, crDroid, GrapheneOS or Xiaomi**. Only our
+changes are here, as patches; everything that is not listed below is LineageOS with the device trees
+of crDroid and the RedCherry kernel.
 
-## What is added on top of LineageOS
+## What is added
 
-- **Duress password** (from GrapheneOS): entering it on the lock screen wipes the encryption keys
-  and powers the phone off.
-- **Second factor PIN** (from GrapheneOS, branch `17`): a PIN asked for after the fingerprint on the
-  lock screen.
-- **USB-C port security** (from GrapheneOS) instead of LineageOS "Restrict USB", with kernel support.
-- **Stronger scrypt** for the lock screen credential: N=2^15, r=8, p=1 (32 MB, an estimated
-  0.2-0.3 s per attempt). It is stored with each credential: set the PIN again after changing it.
-- **Charging:** charging bypass (run from the charger without charging the battery), speed selection
-  5 V / 1.5 A, 5 V / 2 A or fast; switching without replugging the cable.
-- **Flashlight brightness control** (up to 200 mA).
-- **MIUI/HyperOS camera** (Leica v5.0 Beta 7.3 port), isolated: its own signing key instead of the
-  platform key, no network access by default, no writes to secure settings, no extra permissions.
-- **Hotspot:** hidden network, channel, auto-off timer, connected devices manager.
-- **Camera access toggle** in Quick Settings really blocks the camera (the driver claimed to support,
-  but did not perform, frame muting; the camera service now blocks the app instead,
-  `ro.camera.disable_camera_mute`).
-- **Chromium-based browsers** (Brave etc.) work on the 4.14 kernel: Android 17's `zygote_next` no
-  longer aborts on capabilities that the old kernel does not know.
-- **GCam 9.x works:** the Adreno driver in the blobs is a port from lisa (Adreno 642L) and its OpenCL
-  crashes GCam's neural networks on the Adreno 618. OpenCL is hidden from apps (`public.libraries.txt`),
-  so GCam falls back to OpenGL; the HyperOS camera and the camera HAL still get OpenCL (via sphal).
-- **Long exposures (night/astro):** the kernel no longer reports a camera "freeze" on frames longer
-  than 5 s (watchdog raised to 40 s), and flushing requests halts the CSID immediately (10 ms instead
-  of 300). Known limitation: aborting an astro capture mid-frame breaks the session of the closed-source
-  HAL (CamX/CHI).
-- **CPU frequency limits**, an NFC fix (retrying NFCC writes), the RedCherry kernel built from source.
-
-## Layout
-
-| Path | Contents |
+| Addition | Where to find it on the phone |
 |---|---|
-| `patches/<repository>/` | Our commits (`git format-patch`); `BASE.txt` holds the tree path, upstream, branch and the revision they apply to |
-| `setup/local_manifests/miatoll.xml` | Device trees, kernel and MIUI camera at the base revisions |
-| `setup/manifest-snapshot.xml` | LineageOS revisions this ROM was built from (optional, for an exact rebuild) |
-| `setup/01...05-*.sh` | Build host setup, sync, patches, blobs, updates |
-| `setup/build.sh` | Build: `bash setup/build.sh` for the ROM zip, `bash setup/build.sh Settings` for single modules |
-| `setup/export-patches.sh` | Exports our commits from the build tree back into `patches/` |
-| `tools/host-sync.sh` | Copies `setup/` and `patches/` to a remote build host and pulls exported patches back |
+| **Duress password**: a second password that erases the phone | Settings > Security & privacy > Device unlock |
+| **Second factor PIN** after the fingerprint | Settings > Security & privacy > Device unlock > Fingerprint |
+| **USB-C port control**: charging-only, off, only when locked | Settings > Security & privacy > More security & privacy |
+| **Slower guessing** of the lock screen PIN (stronger scrypt) | works by itself |
+| **Charging bypass**: at the charge limit the phone runs from the charger | Settings > Battery > Charging control |
+| **Charging speed**: 5 V / 1.5 A, 5 V / 2 A or fast | Settings > Battery |
+| **CPU and GPU frequency limits** | Settings > Battery > Frequency limits |
+| **Hotspot**: hidden network, channel, list of connected devices, blocking | Settings > Network & internet > Hotspot & tethering > Wi-Fi hotspot |
+| **Flashlight brightness** | hold the flashlight tile in Quick Settings |
+| **MIUI / HyperOS camera** (Leica), isolated from the rest of the system | app list |
+| **Fixes**: GCam 9, night photos, Brave and other Chromium browsers, NFC, the camera switch in Quick Settings | work by themselves |
 
-Patched repositories: LineageOS (`frameworks/base`, `frameworks/av`, `packages/apps/Settings`,
-`lineage-sdk`, `hardware/nxp/nfc`, `system/zygote`), crDroid (`device/xiaomi/miatoll`,
-`device/xiaomi/sm6250-common`), swiitchOFF (`kernel/xiaomi/sm6250`, `device/xiaomi/miuicamera-miatoll`),
-PLugo-AI (`vendor/xiaomi/miuicamera-miatoll`).
+How each one works and its limits: [docs/FEATURES.md](docs/FEATURES.md).
 
-## Switches in the common code
+## What you need
 
-The changes to the LineageOS repositories are off by default and are turned on by the device's
-frameworks overlay (`device/xiaomi/sm6250-common/overlay/SM6250Frameworks/res/values/config.xml`):
-`config_duressPasswordSupported`, `config_strongCredentialScrypt`, `config_wifiTetherExtraSettings`,
-`config_usbPortSecuritySupported`, `config_networkAccessRestrictedByDefault`,
-`config_settingsWritesIgnoredPackages`. Without them a device built from the same tree behaves like
-official LineageOS.
+- A PC with 64-bit Linux: Ubuntu 24.04 or Linux Mint 22 are the easiest.
+- 32 GB of RAM or more.
+- About 400 GB of free space, preferably on an SSD.
+- An internet connection without a traffic limit: the first download is over 100 GB.
+- The phone with an unlocked bootloader ([docs/INSTALL.md](docs/INSTALL.md)).
 
-## Proprietary files
+The first build takes a few hours, mostly without you.
 
-Not included. `vendor/xiaomi/miatoll` and `vendor/xiaomi/sm6250-common` are extracted from the
-official crDroid build for miatoll, `crDroidAndroid-17.0-20261118-miatoll-v13.1.zip`,
-SHA-256 `ab35d8865fded7e6011abbef186744632a805f5567e4cae4e842b76bd2192407`:
-https://sourceforge.net/projects/crdroid/files/miatoll/13.x/crDroidAndroid-17.0-20261118-miatoll-v13.1.zip/download
-
-The MIUI camera blobs are pulled by the manifest from the port author's repository (PLugo-AI).
-
-## Building from scratch (Ubuntu 24.04 / Linux Mint 22)
+## Quick start
 
 ```bash
-bash setup/01-setup-build-env.sh                 # packages, repo, ccache
-bash setup/02-sync-lineage.sh                    # repo init + sync LineageOS 24.0
-cp setup/local_manifests/miatoll.xml ~/android/lineage-miatoll/.repo/local_manifests/
-bash setup/02-sync-lineage.sh                    # sync the miatoll trees, kernel and camera
-bash setup/03-apply-patches.sh                   # our patches (first: the device tree carries blob fixups)
-bash setup/04-extract-blobs.sh /path/to/crDroidAndroid-17.0-20261118-miatoll-v13.1.zip
+git clone <address of this repository> lineage-miatoll-custom
+cd lineage-miatoll-custom
 
-# Signing keys (your own, never publish them). The standard LineageOS key set, plus the
-# separate "miuicamera" key that the isolated MIUI camera is signed with (the build fails without it):
-cd ~/android/lineage-miatoll
-mkdir -p vendor/lineage-priv && cp -r lineage/scripts/lineage-priv-template vendor/lineage-priv/keys
-cd vendor/lineage-priv/keys && ./keys.sh && ./make_key.sh miuicamera && cd -
-
-bash setup/build.sh                              # -> out/target/product/miatoll/lineage-24.0-*.zip
+./los setup      # checks the computer and installs what is missing
+./los sync       # downloads LineageOS and applies the patches
+./los keys       # creates your signing keys, once
+./los build      # builds and signs
 ```
 
-To rebuild from exactly the LineageOS revisions this ROM was built from (instead of the latest
-`lineage-24.0`), sync with the snapshot before applying the patches:
+Then put it on the phone: [docs/INSTALL.md](docs/INSTALL.md). The first installation erases the
+phone.
+
+> **Copy the keys to a safe place.** `./los keys` prints where they are. Without them you cannot
+> update the phone again without erasing it.
+
+## Updating
+
+LineageOS gets the Android security patches once a month and smaller changes every day. Your build
+does not update by itself:
 
 ```bash
-cp setup/manifest-snapshot.xml ~/android/lineage-miatoll/.repo/manifests/miatoll-snapshot.xml
-cd ~/android/lineage-miatoll && repo sync -c -j8 --no-tags -m miatoll-snapshot.xml
+./los update
 ```
 
-The snapshot pins only LineageOS itself; the device trees, kernel and camera are pinned by
-`setup/local_manifests/miatoll.xml` either way. The patched repositories are pinned to the
-revisions recorded in `patches/*/BASE.txt`.
+downloads what is new, applies the patches, builds, and prints the command that installs the result
+over USB. Nothing is erased. `./los update --check` only shows whether there is something new.
 
-Install with `adb sideload`. Updates over an installed build only work with the same signing keys;
-changing keys requires Format Data.
+## Read more
 
-## Updating to the latest LineageOS
+| Document | About |
+|---|---|
+| [docs/BUILDING.md](docs/BUILDING.md) | the same steps in detail, settings, problems and solutions |
+| [docs/INSTALL.md](docs/INSTALL.md) | first installation, updating, going back |
+| [docs/FEATURES.md](docs/FEATURES.md) | every addition explained |
+| [docs/MAINTAINING.md](docs/MAINTAINING.md) | how the project works, your own changes, when a patch no longer fits |
 
-DivestOS-style: the Lineage sources are synced fresh, our changes are applied as patches, and the
-ROM is built with the same keys and installed over the existing one.
+## Before you decide
 
-```bash
-bash setup/05-update.sh check      # changes nothing: what is new in Lineage, do the patches apply,
-                                   # are there new commits from crDroid / swiitchOFF
-bash setup/05-update.sh run        # if the patches apply: repo sync -> patches -> build -> zip in ~/lineage-out
-                                   # -> our patches re-exported into patches/ (they now sit on the new base)
-bash setup/05-update.sh continue   # after resolving a conflict by hand
-```
+- The bootloader stays unlocked: whoever has the phone in their hands can write other software to it.
+  Your data stays encrypted with your PIN or password.
+- You are responsible for updates. If you stop building, the phone stops getting security fixes.
+- Apps that accept only the stock system (some banks, payments) may refuse to run.
+- Do not report problems of this build to LineageOS, crDroid or the authors of the kernel.
 
-- On a conflict `run` stops **before** touching the tree (patches are test-applied to a temporary index).
-- Before syncing, our branches are saved to `refs/backup/pre-update-*` in each repository.
-- Device trees and kernel are not updated by the script; it only reports new upstream commits.
-- `RELEASE_CERT_SHA256=<leading part of the releasekey certificate SHA-256>` enables a signature check
-  of the resulting zip. Settings like this and `OUT_DIR` can live in `~/.config/lineage-miatoll.conf`
-  on the build host.
+## Credits and licenses
 
-## Working on changes
-
-The patches are the source of truth: commit changes in the build tree, then run
-`bash setup/export-patches.sh` (or `bash tools/host-sync.sh pull` from another machine) and commit
-the refreshed `patches/` here. Only modules that changed need rebuilding while experimenting:
-`bash setup/build.sh <module>` and push the result with `adb`.
-
-## Credits
-
-LineageOS, crDroid (miatoll device trees), swiitchOFF (RedCherry kernel, camera tree),
-PLugo-AI (MIUI camera port), GrapheneOS (duress password, USB-C port security). Authorship of
-ported commits is preserved in the patches.
+- LineageOS: the system; crDroid: device trees for miatoll.
+- swiitchOFF: RedCherry kernel and camera tree; PLugo-AI: port of the MIUI camera.
+- [GrapheneOS](https://grapheneos.org): duress password, second factor PIN, USB-C port control.
+- Authorship of ported commits is kept in the patches. Kernel patches are GPL-2.0, like the kernel;
+  everything else is Apache-2.0, like the code it patches.

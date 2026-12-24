@@ -1,0 +1,21 @@
+# Settings of ./los. Copy this file to los.conf and change what you need; everything is optional.
+# The values below are the defaults (<device> is the codename of the phone).
+
+# Everything big is kept here (about 400 GB): sources, build results.
+#LOS_HOME=$HOME/lineage-<device>
+
+# LineageOS source tree. The signing keys are in $LOS_TREE/vendor/lineage-priv/keys.
+#LOS_TREE=$LOS_HOME/tree
+
+# Finished builds, one directory per build.
+#LOS_BUILDS=$LOS_HOME/builds
+
+# Parallel downloads during the sync. Use 2 to 4 on a slow or unstable connection.
+#LOS_SYNC_JOBS=8
+
+# 1 downloads the sources without history (much smaller). 0 downloads the full history.
+#LOS_DEPTH=1
+
+# Another LineageOS source tree on this computer: what it already has is not downloaded again.
+# Set it before the first sync and do not delete that tree afterwards.
+#LOS_REFERENCE=
