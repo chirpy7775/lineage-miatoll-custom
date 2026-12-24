@@ -1,8 +1,8 @@
-From b7c7fb66c00c9ff6c685a2d753d1cbf5d61121c4 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Sat, 7 Dec 2024 14:13:21 +0000
-Subject: [PATCH 5/9] CameraProviderExtension: Update mTorchStrengthLevel with
- new level
+Subject: [PATCH] CameraProviderExtension: Update mTorchStrengthLevel with new
+ level
 
 Change-Id: Ia6a5cbec9aa16d5ba36a5a3a9c090769c13aa587
 Signed-off-by: bengris32 <bengris32@protonmail.ch>

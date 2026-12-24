@@ -1,7 +1,7 @@
-From 473b8c5a5e999cfc558e5654a5f444caf9764c8d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pranav Vashi <neobuddy89@gmail.com>
 Date: Tue, 2 Jul 2024 00:19:27 +0530
-Subject: [PATCH 08/27] Camera: Prevent crash when unable to find tag
+Subject: [PATCH] Camera: Prevent crash when unable to find tag
 
 * Some prebuilt camera apps try caching tag before setting value.
   When tag is not found, it crashes the app.

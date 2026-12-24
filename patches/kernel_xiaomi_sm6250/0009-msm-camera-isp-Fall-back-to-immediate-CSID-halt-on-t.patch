@@ -1,8 +1,7 @@
-From b89e9a2a20d98eb71db252070bb36e166024de48 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Mon, 7 Dec 2026 13:23:12 +0300
-Subject: [PATCH 09/11] msm: camera: isp: Fall back to immediate CSID halt on
- timeout
+Subject: [PATCH] msm: camera: isp: Fall back to immediate CSID halt on timeout
 
 A frame boundary halt only completes once the current frame has been
 read out. With long exposures (night/astro capture; the main sensor

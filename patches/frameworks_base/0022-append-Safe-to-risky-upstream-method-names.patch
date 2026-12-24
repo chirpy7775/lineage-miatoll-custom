@@ -1,7 +1,7 @@
-From 8c41341dca5e2988e2260885c2f94a972d481edc Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Mon, 23 Dec 2024 05:58:42 +1000
-Subject: [PATCH 22/27] append "Safe" to risky upstream method names
+Subject: [PATCH] append "Safe" to risky upstream method names
 
 Some upstream methods are used to check if unlocking is possible when it
 is known that a biometric auth has succeeded, but they don't and can't

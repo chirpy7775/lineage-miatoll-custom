@@ -1,8 +1,8 @@
-From 62f38bbdbbcecaf6bdad92f5414cb8ae1b210f0e Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pulkit077 <pulkitagarwal2k1@gmail.com>
 Date: Sat, 21 Oct 2023 19:01:05 +0530
-Subject: [PATCH 07/27] core: camera2: StreamConfigurationMap: add constructor
- for MIUI camera
+Subject: [PATCH] core: camera2: StreamConfigurationMap: add constructor for
+ MIUI camera
 
 neobuddy89: Updated for A15 QPR2
 

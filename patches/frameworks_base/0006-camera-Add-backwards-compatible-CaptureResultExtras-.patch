@@ -1,7 +1,7 @@
-From 9e589752be7d879aeb6f360ca9795ba97d6cabb7 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Adithya R <gh0strider.2k18.reborn@gmail.com>
 Date: Sat, 24 Dec 2022 22:03:58 +0530
-Subject: [PATCH 06/27] camera: Add backwards-compatible CaptureResultExtras
+Subject: [PATCH] camera: Add backwards-compatible CaptureResultExtras
  constructor
 
 Commit e16fed20 added readout timestamp parameters which

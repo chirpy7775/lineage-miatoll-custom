@@ -1,7 +1,7 @@
-From 2213f5041a81eaedd9eb667693889e6c67f147e7 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sun, 6 Dec 2026 00:16:41 +0300
-Subject: [PATCH 2/3] miuicamera-miatoll: Allow the APK-local JNI libs in
+Subject: [PATCH] miuicamera-miatoll: Allow the APK-local JNI libs in
  PRODUCT_COPY_FILES
 
 ---

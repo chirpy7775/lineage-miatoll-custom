@@ -1,7 +1,7 @@
-From 0429a26937eee9aff311ff77fc6354076d30c25c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 02:59:12 +0300
-Subject: [PATCH 03/11] miatoll_defconfig: Enable CONFIG_MSM_PERFORMANCE
+Subject: [PATCH] miatoll_defconfig: Enable CONFIG_MSM_PERFORMANCE
 
 Needed for user CPU max frequency limits (cpu_max_freq) that the
 power HAL's scaling_max_freq writes do not override.

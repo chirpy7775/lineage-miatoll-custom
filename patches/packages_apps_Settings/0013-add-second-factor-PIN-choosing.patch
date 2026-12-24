@@ -1,7 +1,7 @@
-From 552ff3821e78aaefd32322dbd24535f0602d84bf Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Mon, 23 Dec 2024 12:44:37 +1000
-Subject: [PATCH 13/18] add second factor PIN choosing
+Subject: [PATCH] add second factor PIN choosing
 
 ---
  AndroidManifest.xml                           |   6 +

@@ -1,7 +1,7 @@
-From 1bb89650b09b26d6890003a40caebfa284f115ff Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 17:09:34 +0300
-Subject: [PATCH 06/11] usb: dwc3-msm: Support USB-C port security states
+Subject: [PATCH] usb: dwc3-msm: Support USB-C port security states
 
 - usb_data_deny_new: when set, the data path is disabled once the current
   connection goes away (cable unplugged or OTG device removed), so an

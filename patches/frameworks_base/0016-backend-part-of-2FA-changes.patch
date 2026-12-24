@@ -1,7 +1,7 @@
-From d7c21d7da26c7b763a65bd1e61e36e6a2d4b4994 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
 Date: Wed, 12 Nov 2025 16:07:24 +0200
-Subject: [PATCH 16/27] backend part of 2FA changes
+Subject: [PATCH] backend part of 2FA changes
 
 ---
  .../app/admin/DevicePolicyManager.java        |  41 +-

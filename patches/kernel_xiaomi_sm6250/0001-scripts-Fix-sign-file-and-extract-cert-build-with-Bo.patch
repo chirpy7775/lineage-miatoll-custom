@@ -1,8 +1,7 @@
-From 29d33e06680cc177a017d4313d850d49b6eaeda3 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 02:33:08 +0300
-Subject: [PATCH 01/11] scripts: Fix sign-file and extract-cert build with
- BoringSSL
+Subject: [PATCH] scripts: Fix sign-file and extract-cert build with BoringSSL
 
 lineage-24.0 builds kernel host tools against BoringSSL from
 prebuilts/kernel-build-tools, which has no ENGINE API. Compile out

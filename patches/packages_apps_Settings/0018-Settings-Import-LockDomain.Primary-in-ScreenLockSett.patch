@@ -1,8 +1,7 @@
-From be19de6423eba59d179c0190ba570a6a22bbe402 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Tue, 22 Dec 2026 05:01:28 +0300
-Subject: [PATCH 18/18] Settings: Import LockDomain.Primary in
- ScreenLockSettings
+Subject: [PATCH] Settings: Import LockDomain.Primary in ScreenLockSettings
 
 Change-Id: I99c49c36ba04e7ac15ef12bd1126b86c262a975f
 ---

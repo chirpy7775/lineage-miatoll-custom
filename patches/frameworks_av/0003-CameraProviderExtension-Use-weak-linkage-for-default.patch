@@ -1,7 +1,7 @@
-From 5207187b16162f10eef38488aaff60927ccb9968 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Tue, 8 Oct 2024 11:13:21 +0100
-Subject: [PATCH 3/9] CameraProviderExtension: Use weak linkage for default
+Subject: [PATCH] CameraProviderExtension: Use weak linkage for default
  implementations
 
 Change-Id: I0a8744c1318caf38c4c9e3db2ed498e9c287f4f2

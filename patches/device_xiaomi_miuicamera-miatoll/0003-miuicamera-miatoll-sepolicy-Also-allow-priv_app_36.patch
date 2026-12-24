@@ -1,7 +1,7 @@
-From e089b6f6b07d314a1b169056950e8dcc7901032f Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sun, 6 Dec 2026 01:00:47 +0300
-Subject: [PATCH 3/3] miuicamera-miatoll: sepolicy: Also allow priv_app_36
+Subject: [PATCH] miuicamera-miatoll: sepolicy: Also allow priv_app_36
 
 Privileged apps targeting an older SDK run in priv_app_36 on Android 17;
 MIUICamera targets SDK 33.

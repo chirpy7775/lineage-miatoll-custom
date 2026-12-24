@@ -1,4 +1,3 @@
 path: packages/apps/Settings
 upstream: https://github.com/LineageOS/android_packages_apps_Settings
-branch: lineage-24.0
-base: 9f6fb1c1bd1d0a586eae0831c59b8539aaf6177c
+base: 3e01adbaf64049d4a67ee492739eed8257da0565

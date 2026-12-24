@@ -1,8 +1,8 @@
-From f8ab91e1f40f2410c6c42a6da5608a24e71c6d57 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Mon, 7 Dec 2026 15:20:18 +0300
-Subject: [PATCH 10/11] msm: camera: reqmgr: Raise SOF freeze watchdog above
- max exposure
+Subject: [PATCH] msm: camera: reqmgr: Raise SOF freeze watchdog above max
+ exposure
 
 The request manager reports a fatal SOF freeze (device error to the
 HAL) when no SOF arrives for 5 s. Night/astro captures use frames of up

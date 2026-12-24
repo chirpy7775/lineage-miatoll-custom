@@ -1,7 +1,7 @@
-From 7568887f9f81fff7625fd5cf656ddb01528ee324 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Sun, 22 Dec 2024 06:59:14 +1000
-Subject: [PATCH 18/27] fix upstream fingerprint mode change bug
+Subject: [PATCH] fix upstream fingerprint mode change bug
 
 ---
  .../src/com/android/keyguard/KeyguardUpdateMonitor.java     | 6 ++++++

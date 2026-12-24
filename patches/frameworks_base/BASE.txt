@@ -1,4 +1,3 @@
 path: frameworks/base
 upstream: https://github.com/LineageOS/android_frameworks_base
-branch: lineage-24.0
-base: 1688fd18778de2d521a1727e753e049745d70df4
+base: a13cf5bff16adc794aabde96c1855f2851fcbd4f

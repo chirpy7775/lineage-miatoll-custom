@@ -1,7 +1,7 @@
-From b3536f026c505f6e42188468dd6f8930b4cd9da2 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: bengris32 <bengris32@protonmail.ch>
 Date: Sat, 7 Dec 2024 14:12:05 +0000
-Subject: [PATCH 4/9] CameraProviderExtension: Return BAD_VALUE for invalid
+Subject: [PATCH] CameraProviderExtension: Return BAD_VALUE for invalid
  strength level
 
 Change-Id: If53c41a80752a37ff273333b75ef5d1066cecb94

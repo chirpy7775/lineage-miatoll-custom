@@ -1,7 +1,7 @@
-From c4d236cd03a38a92e86070ba3758492a6b2becb6 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
 Date: Fri, 14 Nov 2025 01:43:12 +0200
-Subject: [PATCH 15/18] add second factor PIN preference to FingerprintSettings
+Subject: [PATCH] add second factor PIN preference to FingerprintSettings
 
 ---
  res/values/strings.xml                        |   7 +

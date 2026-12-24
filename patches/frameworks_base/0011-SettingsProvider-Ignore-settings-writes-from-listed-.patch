@@ -1,8 +1,8 @@
-From a12f89252c9c2ec65915bfcdd08babea7937b8b0 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sun, 6 Dec 2026 02:04:17 +0300
-Subject: [PATCH 11/27] SettingsProvider: Ignore settings writes from listed
- isolated apps
+Subject: [PATCH] SettingsProvider: Ignore settings writes from listed isolated
+ apps
 
 Add config_settingsWritesIgnoredPackages: apps that are deliberately not
 granted WRITE_SECURE_SETTINGS / WRITE_SETTINGS (isolated third-party

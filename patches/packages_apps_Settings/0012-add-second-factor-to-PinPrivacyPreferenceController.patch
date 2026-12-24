@@ -1,7 +1,7 @@
-From 202fdbfd279d10f07366cae3a0eaf55e9e9a65e4 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Mon, 23 Dec 2024 12:38:28 +1000
-Subject: [PATCH 12/18] add second factor to PinPrivacyPreferenceController
+Subject: [PATCH] add second factor to PinPrivacyPreferenceController
 
 ---
  src/com/android/settings/password/ChooseLockGeneric.java      | 4 +++-

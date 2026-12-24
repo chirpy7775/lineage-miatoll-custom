@@ -1,7 +1,7 @@
-From 6fd48fd39d58c893445f6775e270589a2e21f978 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 02:59:12 +0300
-Subject: [PATCH 05/19] sm6250-common: Add frequency limits settings
+Subject: [PATCH] sm6250-common: Add frequency limits settings
 
 FreqLimit adds Settings > Battery > Frequency limits: cap the max
 frequency of each CPU cluster and of the GPU, optionally re-applied

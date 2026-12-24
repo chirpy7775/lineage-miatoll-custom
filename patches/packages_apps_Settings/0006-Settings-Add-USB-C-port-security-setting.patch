@@ -1,7 +1,7 @@
-From 05423bba7a81dc9a080e11e38800bfb10f33428b Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: chirpy7775 <>
 Date: Sat, 5 Dec 2026 17:09:33 +0300
-Subject: [PATCH 06/18] Settings: Add USB-C port security setting
+Subject: [PATCH] Settings: Add USB-C port security setting
 
 Security & privacy > More security & privacy > USB-C port, owner only,
 on devices with config_usbPortSecuritySupported. Modes and texts follow

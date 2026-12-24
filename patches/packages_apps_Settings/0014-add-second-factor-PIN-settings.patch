@@ -1,7 +1,7 @@
-From bba5e721d590245f3f5d4e8e86b0094e6549023d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Mon, 23 Dec 2024 12:47:04 +1000
-Subject: [PATCH 14/18] add second factor PIN settings
+Subject: [PATCH] add second factor PIN settings
 
 ---
  res/values/strings.xml                        |  15 ++

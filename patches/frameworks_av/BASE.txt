@@ -1,4 +1,3 @@
 path: frameworks/av
 upstream: https://github.com/LineageOS/android_frameworks_av
-branch: lineage-24.0
 base: a4cbc7eac824fcf845a8115d23b76807e94fa8d3
