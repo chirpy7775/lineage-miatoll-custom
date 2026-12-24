@@ -1,4 +1,4 @@
-From a8e3053b7721f8cd436ea9607ed3e58bbedecde4 Mon Sep 17 00:00:00 2001
+From ac791c0a7ec2928573353ddc7bf9377bef0f4146 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Sun, 22 Dec 2024 06:57:38 +1000
 Subject: [PATCH 17/27] prevent face auth in KUM

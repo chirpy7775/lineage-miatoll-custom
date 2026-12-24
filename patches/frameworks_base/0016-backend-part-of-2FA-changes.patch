@@ -1,4 +1,4 @@
-From 54bedff4a5916a5188975915750a21af73a66a90 Mon Sep 17 00:00:00 2001
+From d7c21d7da26c7b763a65bd1e61e36e6a2d4b4994 Mon Sep 17 00:00:00 2001
 From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
 Date: Wed, 12 Nov 2025 16:07:24 +0200
 Subject: [PATCH 16/27] backend part of 2FA changes
@@ -2662,7 +2662,7 @@ index 468fd5889702..3870badfd124 100644
  
      @VisibleForTesting
 diff --git a/services/core/java/com/android/server/locksettings/SyntheticPasswordManager.java b/services/core/java/com/android/server/locksettings/SyntheticPasswordManager.java
-index 91d7c201d05c..ef40b16593b2 100644
+index 9199021208ea..7c61356dacee 100644
 --- a/services/core/java/com/android/server/locksettings/SyntheticPasswordManager.java
 +++ b/services/core/java/com/android/server/locksettings/SyntheticPasswordManager.java
 @@ -16,6 +16,8 @@

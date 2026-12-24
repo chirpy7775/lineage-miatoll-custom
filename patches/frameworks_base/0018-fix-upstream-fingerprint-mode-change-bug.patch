@@ -1,4 +1,4 @@
-From 03e4cb192afa3a5f2f43e63688a2377a8246f74b Mon Sep 17 00:00:00 2001
+From 7568887f9f81fff7625fd5cf656ddb01528ee324 Mon Sep 17 00:00:00 2001
 From: Fred Underwood <underwoodfred@proton.me>
 Date: Sun, 22 Dec 2024 06:59:14 +1000
 Subject: [PATCH 18/27] fix upstream fingerprint mode change bug

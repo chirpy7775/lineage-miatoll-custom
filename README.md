@@ -14,7 +14,8 @@ manifest at pinned revisions; the proprietary blobs are extracted from the offic
 - **Second factor PIN** (from GrapheneOS, branch `17`): a PIN asked for after the fingerprint on the
   lock screen.
 - **USB-C port security** (from GrapheneOS) instead of LineageOS "Restrict USB", with kernel support.
-- **Stronger scrypt** for the lock screen credential: N=2^16, r=8, p=1 (64 MB, ~0.35-0.6 s per attempt).
+- **Stronger scrypt** for the lock screen credential: N=2^15, r=8, p=1 (32 MB, an estimated
+  0.2-0.3 s per attempt). It is stored with each credential: set the PIN again after changing it.
 - **Charging:** charging bypass (run from the charger without charging the battery), speed selection
   5 V / 1.5 A, 5 V / 2 A or fast; switching without replugging the cable.
 - **Flashlight brightness control** (up to 200 mA).

@@ -1,4 +1,4 @@
-From 18f7e77414764cd1c22bdd037eac57718c4f015c Mon Sep 17 00:00:00 2001
+From a70d3128918b153afc6a863cd6e200eb8ff34386 Mon Sep 17 00:00:00 2001
 From: Dmitry Muhomor <muhomor.dmitry@gmail.com>
 Date: Wed, 12 Nov 2025 16:11:57 +0200
 Subject: [PATCH 23/27] add second factor to fingerprint unlock
