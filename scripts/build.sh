@@ -73,8 +73,9 @@ for i in ${IMAGES:-}; do cp "$O/$i" "$B/"; done
 (cd "$B" && sha256sum *.zip ${IMAGES:-} > SHA256SUMS)
 base=$(mktemp)
 while read -r p d; do echo "$p $(base_rev "$p")"; done < <(patched_repos) > "$base"
-repo manifest -r --suppress-upstream-revision 2>/dev/null \
-  | python3 "$ROOT/scripts/snapshot.py" "$ROOT/local_manifest.xml" "$base" "$B/revisions"
+repo manifest -r --suppress-upstream-revision 2>>"$L" \
+  | python3 "$ROOT/scripts/snapshot.py" "$ROOT/local_manifest.xml" "$base" "$B/revisions" 2>>"$L" \
+  || { rm -rf "${B:?}/revisions"; echo "WARNING: the build is fine, but its revisions could not be saved for ./los tested, see $L"; }
 rm -f "$base"
 echo "$hash" > "$STATE/built"
 echo "$B" > "$STATE/last-build"

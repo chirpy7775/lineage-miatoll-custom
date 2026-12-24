@@ -63,6 +63,8 @@ done
 failed=
 while read -r path d <&3; do
   [ -n "$path" ] || continue
+  # a repository that this project has just added is downloaded by the sync that follows
+  [ "$MODE" != --check-clean ] || [ -e "$LOS_TREE/$path/.git" ] || continue
   [ -e "$LOS_TREE/$path/.git" ] || die "$path is not in the sources. LineageOS moved or removed it: see docs/MAINTAINING.md"
   [ ! -d "$(g "$path" rev-parse --path-format=absolute --git-path rebase-apply)" ] \
     || die "$path: a patch is half applied. Finish it (git am --continue) or drop it (git am --abort)."
