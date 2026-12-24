@@ -2,7 +2,7 @@
 # For working on this project on one computer and building on another. Not needed otherwise.
 #
 #   bash tools/host-sync.sh push   - copy this project to the build computer
-#   bash tools/host-sync.sh pull   - run ./los export there and copy patches/ back here
+#   bash tools/host-sync.sh pull   - run ./los export there and copy patches/ and tested/ back here
 #
 # Settings (environment or tools/host-sync.conf, which is not tracked by git):
 #   HOST=user@build-host     required
@@ -45,9 +45,10 @@ case "${1:-}" in
     echo "copied to $HOST:$REMOTE_DIR"
     ;;
   pull)
-    rsync -a --delete "${KEEP[@]}" --exclude=/patches "$HERE/" "$HOST:$REMOTE_DIR/"
+    rsync -a --delete "${KEEP[@]}" --exclude=/patches --exclude=/tested "$HERE/" "$HOST:$REMOTE_DIR/"
     $SSH_CMD "$HOST" "$REMOTE_DIR/los export"
     rsync -a --delete "$HOST:$REMOTE_DIR/patches/" "$HERE/patches/"
+    ! $SSH_CMD "$HOST" "test -d $REMOTE_DIR/tested" || rsync -a --delete "$HOST:$REMOTE_DIR/tested/" "$HERE/tested/"
     clean_patches
     git -C "$HERE" status --short | head -40
     ;;

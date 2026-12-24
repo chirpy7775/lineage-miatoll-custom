@@ -58,7 +58,7 @@ case $cmd in
     esac
     need_tree
     [ -s "$KEYS/releasekey.pk8" ] || die "no signing keys yet. Start with: ./los help"
-    scripts/sync.sh
+    LOS_NEXT=no scripts/sync.sh
     if [ -z "$force" ] && [ "$(cat "$STATE/built" 2>/dev/null)" = "$(sources_hash)" ]; then
       log "nothing new since the last build: $(last_build)"
       echo "To build anyway: ./los update --force"

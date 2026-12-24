@@ -102,4 +102,5 @@ done
 "$ROOT/scripts/blobs.sh" --if-needed
 date "+%Y-%m-%d %H:%M${MODE:+ ($MODE)}" > "$STATE/synced"
 log "the sources are ready"
+[ "${LOS_NEXT:-}" != no ] || exit 0      # ./los update goes on by itself
 [ -s "$KEYS/releasekey.pk8" ] && echo "Next: ./los build" || echo "Next: ./los keys"
