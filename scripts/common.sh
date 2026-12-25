@@ -8,7 +8,6 @@ LOS_TREE=${LOS_TREE:-$LOS_HOME/tree}
 LOS_BUILDS=${LOS_BUILDS:-$LOS_HOME/builds}
 LOS_SYNC_JOBS=${LOS_SYNC_JOBS:-8}
 LOS_DEPTH=${LOS_DEPTH:-1}
-LOS_REFERENCE=${LOS_REFERENCE:-}
 LOS_MANIFEST=${LOS_MANIFEST:-https://github.com/LineageOS/android.git}
 BRANCH=lineage-$VERSION
 KEYS=$LOS_TREE/vendor/lineage-priv/keys

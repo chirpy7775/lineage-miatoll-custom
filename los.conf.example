@@ -15,7 +15,3 @@
 
 # 1 downloads the sources without history (much smaller). 0 downloads the full history.
 #LOS_DEPTH=1
-
-# Another LineageOS source tree on this computer: what it already has is not downloaded again.
-# Set it before the first sync and do not delete that tree afterwards.
-#LOS_REFERENCE=

@@ -25,7 +25,6 @@ cd "$LOS_TREE"
 if [ ! -e .repo/manifest.xml ]; then
   opt=(--git-lfs --no-clone-bundle)
   [ "$LOS_DEPTH" = 0 ] || opt+=(--depth="$LOS_DEPTH")
-  [ -z "$LOS_REFERENCE" ] || opt+=(--reference="$LOS_REFERENCE")
   repo init -q -u "$LOS_MANIFEST" -b "$BRANCH" "${opt[@]}" </dev/null || die "repo init failed"
 fi
 mkdir -p .repo/local_manifests
