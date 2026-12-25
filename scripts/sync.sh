@@ -58,7 +58,7 @@ if [ -z "$FIRST" ]; then
       [ -e "$p/.git" ] || continue
       have=$(g "$p" config --local los.base || g "$p" rev-parse HEAD)
       [ "$have" = "$(upstream_rev "$p")" ] || echo "$p"
-    done < .repo/project.list)
+    done < <(rom_repos))
     n=$(grep -c . <<<"$new" || true)
     echo "Repositories with something new: $n"
     head -40 <<<"$new" | sed '/^$/d; s/^/  /'; [ "$n" -le 40 ] || echo "  ..."

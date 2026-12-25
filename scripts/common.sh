@@ -55,12 +55,16 @@ base_rev() {
 # HEAD is what scripts/apply.sh or export-patches.sh left behind
 is_known() { [ "$(g "$1" rev-parse HEAD)" = "$(g "$1" config --local los.head)" ]; }
 
+# Repositories that matter for the ROM. lineage/ holds the website, statistics and lists of LineageOS;
+# some of them change twice a day and would cause a useless build every time.
+rom_repos() { awk '!/^lineage\// || $0 == "lineage/scripts"' "$LOS_TREE/.repo/project.list"; }
+
 sources_hash() {  # changes when anything that goes into a build changes
   local p
   { (cd "$ROOT" && find patches device.conf local_manifest.xml -type f -print0 | sort -z | xargs -0 sha256sum)
     while read -r p; do
       [ ! -e "$LOS_TREE/$p/.git" ] || echo "$p $(g "$p" config --local los.base || g "$p" rev-parse HEAD)"
-    done < "$LOS_TREE/.repo/project.list"; } | sha256sum | cut -c1-16
+    done < <(rom_repos); } | sha256sum | cut -c1-16
 }
 
 last_build() { cat "$STATE/last-build" 2>/dev/null || true; }
